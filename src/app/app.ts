@@ -1,9 +1,13 @@
-import { Component, computed, signal, OnInit, OnDestroy, inject, NgZone, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, signal, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DEVELOPER_PROFILE, EDUCATION_DATA, PROJECTS_DATA, SKILL_CATEGORIES } from './data/portfolio.data';
 import { Project } from './models/project.model';
 import { ProjectModalComponent } from './components/project-modal/project-modal.component';
 import { CvModalComponent } from './components/cv-modal/cv-modal.component';
 import { SoundService } from './services/sound.service';
+
+gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-root',
@@ -13,7 +17,7 @@ import { SoundService } from './services/sound.service';
   styleUrls: ['./app.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class App implements OnInit, OnDestroy {
+export class App implements OnDestroy {
   // Data
   readonly profile = DEVELOPER_PROFILE;
   readonly allProjects = PROJECTS_DATA;
@@ -29,56 +33,22 @@ export class App implements OnInit, OnDestroy {
   // Active Tool in Figma Toolbar
   readonly activeTool = signal<'cursor' | 'frame' | 'pen' | 'text' | 'hand' | 'code'>('cursor');
 
+  // Official Arch showcase artworks (rotating in Game Mode)
+  readonly archArtworks = [
+    'assets/images/arch/creditsBackground8.png',
+    'assets/images/arch/creditsBackground7.png',
+    'assets/images/arch/creditsBackground6.png',
+    'assets/images/arch/creditsBackground13.png'
+  ];
+  readonly activeArchArtIndex = signal(0);
+  readonly activeArchArtwork = computed(() => this.archArtworks[this.activeArchArtIndex()]);
+
   public sound = inject(SoundService);
-  private ngZone = inject(NgZone);
 
-  private cleanupListeners?: () => void;
-
-  ngOnInit(): void {
-    // Parallax mouse and scroll running outside Angular zone
-    // to prevent triggering Change Detection and Layout Thrashing on high-frequency events
-    this.ngZone.runOutsideAngular(() => {
-      let mouseFrameId: number | null = null;
-      let scrollFrameId: number | null = null;
-      let targetX = 0;
-      let targetY = 0;
-      const root = document.documentElement;
-
-      const handleMove = (e: MouseEvent) => {
-        targetX = (e.clientX / window.innerWidth) * 2 - 1;
-        targetY = (e.clientY / window.innerHeight) * 2 - 1;
-        if (mouseFrameId === null) {
-          mouseFrameId = requestAnimationFrame(() => {
-            root.style.setProperty('--mouse-x', targetX.toFixed(3));
-            root.style.setProperty('--mouse-y', targetY.toFixed(3));
-            mouseFrameId = null;
-          });
-        }
-      };
-
-      const handleScroll = () => {
-        if (scrollFrameId === null) {
-          scrollFrameId = requestAnimationFrame(() => {
-            root.style.setProperty('--scroll-y', window.scrollY.toFixed(1));
-            scrollFrameId = null;
-          });
-        }
-      };
-
-      window.addEventListener('mousemove', handleMove, { passive: true });
-      window.addEventListener('scroll', handleScroll, { passive: true });
-
-      this.cleanupListeners = () => {
-        window.removeEventListener('mousemove', handleMove);
-        window.removeEventListener('scroll', handleScroll);
-        if (mouseFrameId !== null) cancelAnimationFrame(mouseFrameId);
-        if (scrollFrameId !== null) cancelAnimationFrame(scrollFrameId);
-      };
-    });
-  }
+  private archRotateTimer?: ReturnType<typeof setInterval>;
 
   ngOnDestroy(): void {
-    this.cleanupListeners?.();
+    if (this.archRotateTimer) clearInterval(this.archRotateTimer);
   }
 
   // Web Projects (Only web projects, tools and extensions - game is exclusive to Modo Juegos)
@@ -127,6 +97,48 @@ export class App implements OnInit, OnDestroy {
     this.sound.playPaperFlip();
     this.portfolioMode.set(mode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (this.archRotateTimer) {
+      clearInterval(this.archRotateTimer);
+      this.archRotateTimer = undefined;
+    }
+
+    if (mode === 'game') {
+      this.activeArchArtIndex.set(0);
+      setTimeout(() => {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            this.archRotateTimer = setInterval(() => {
+              gsap.to('.arch-hero-art-img', {
+                opacity: 0,
+                x: -20,
+                duration: 0.35,
+                ease: 'power2.in',
+                onComplete: () => {
+                  this.activeArchArtIndex.update(i => (i + 1) % this.archArtworks.length);
+                  gsap.fromTo(
+                    '.arch-hero-art-img',
+                    { opacity: 0, x: 20 },
+                    { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }
+                  );
+                }
+              });
+            }, 3800);
+          }
+        });
+
+        tl.set('.arch-intro-sword-bg', { opacity: 0, scale: 1.08 })
+          .set('.arch-intro-center-logo', { opacity: 0, scale: 0.88 })
+          .set('.arch-hero-art-col', { opacity: 0, x: -48, scale: 1.04 })
+          .set('.arch-hero-info-col', { opacity: 0, x: 32 })
+          .to('.arch-intro-sword-bg', { opacity: 0.92, scale: 1, duration: 0.6, ease: 'power2.out' })
+          .to('.arch-intro-center-logo', { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, '-=0.35')
+          .to('.arch-intro-center-logo', { opacity: 0, scale: 0.9, duration: 0.38, delay: 0.45, ease: 'power2.in' })
+          .to('.arch-intro-sword-bg', { opacity: 0, scale: 1.05, duration: 0.65, ease: 'power2.inOut' }, '-=0.25')
+          .to('.arch-hero-art-col', { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: 'power3.out' }, '-=0.45')
+          .to('.arch-hero-info-col', { opacity: 1, x: 0, duration: 0.75, ease: 'power3.out' }, '-=0.6');
+      }, 30);
+    }
   }
 
   setTab(tab: 'all' | 'game' | 'web' | 'tools' | 'about'): void {

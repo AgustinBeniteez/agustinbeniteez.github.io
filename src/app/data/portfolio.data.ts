@@ -62,7 +62,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Game Design & 3D', level: 'Mecánicas y bucle' },
       { name: 'Modelado 3D & Concept', level: 'Assets y diseño' },
       { name: 'Motores 3D / WebGL', level: 'Renderizado interactivo' },
-      { name: 'WebAudio API', level: 'SFX & Música' },
       { name: 'State Management', level: 'Física y entidades' }
     ]
   },
@@ -112,10 +111,10 @@ export const PROJECTS_DATA: Project[] = [
       'Launch4j & JPackage'
     ],
     role: 'Game Director, Diseñador de Sistemas & Programador Principal',
-    status: 'En Desarrollo Activo (Versión 0.2.1 • Camino a Steam)',
-    projectUrl: 'https://github.com/AgustinBeniteez',
+    status: 'En Desarrollo Activo (Versión 0.4.0 • Camino a Steam)',
+    projectUrl: 'https://arch-game.vercel.app',
     githubUrl: 'https://github.com/AgustinBeniteez',
-    demoUrl: '#',
+    demoUrl: 'https://arch-game.vercel.app',
     image: 'assets/images/portadavideo.webp',
     gallery: [
       'assets/images/portadavideo.webp',

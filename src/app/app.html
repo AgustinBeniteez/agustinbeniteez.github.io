@@ -282,10 +282,6 @@
                   <i class="fa-solid fa-cube text-purple-400"></i>
                   <span>Motores 3D</span>
                 </span>
-                <span class="intro-skill-pill">
-                  <i class="fa-solid fa-headphones text-cyan-400"></i>
-                  <span>WebAudio</span>
-                </span>
               </div>
 
               <!-- Action Buttons -->
@@ -536,106 +532,80 @@
         </div>
 
         <!-- ======================================================== -->
-        <!-- CINEMATIC GAME SHOWCASE: MORGANA SPLASH ART & REAL LORE  -->
+        <!-- OFFICIAL ARCH SHOWCASE (Matching arch-game.vercel.app)   -->
         <!-- ======================================================== -->
-        <div class="cinematic-game-showcase">
-          <!-- Ambient Atmospheric Lighting & Vignette -->
-          <div class="cinematic-ambient-glow"></div>
-          <div class="cinematic-particle-dust"></div>
+        <div class="arch-official-showcase">
+          <div
+            class="arch-intro-sword-bg"
+            style="background-image: url('assets/images/arch/backgroundLoad.png')"></div>
 
-          <!-- LAYER 1 (z-index: 1): Giant Display Depth Typography behind character -->
-          <div class="cinematic-backdrop-typography" aria-hidden="true">
-            <span class="backdrop-kicker">Origins of a king</span>
-            <h2 class="backdrop-giant-title">Arch</h2>
-            <div class="backdrop-subtitle-row">
-              <span class="backdrop-year">• 202? •</span>
+          <div class="arch-intro-center-logo">
+            <img src="assets/images/arch/titleMenu.png" alt="Arch: Origins of a King" />
+          </div>
+
+          <div class="arch-official-grid">
+            <div class="arch-hero-art-col">
+              <img
+                [src]="activeArchArtwork()"
+                alt="Arch: Origins of a King"
+                class="arch-hero-art-img" />
             </div>
-          </div>
 
-          <!-- LAYER 2 (z-index: 2): Morgana Splash Art (Cutout Character Sitting at Tavern) -->
-          <div class="cinematic-character-layer">
-            <img 
-              src="assets/images/morganaSplashArt.webp" width="360" height="420" loading="lazy" decoding="async" 
-              alt="Morgana - Arch: Origins of a king" 
-              class="morgana-splash-img"
-              onerror="this.src='assets/images/agusPerfil.webp'">
-            <!-- Bottom smooth gradient blend -->
-            <div class="character-bottom-gradient"></div>
-          </div>
+            <div class="arch-hero-info-col">
+              <img
+                src="assets/images/arch/titleMenu.png"
+                alt="Arch: Origins of a King"
+                class="arch-official-logo" />
 
-          <!-- LAYER 3 (z-index: 3): Interactive Floating UI & Open 3D Cover -->
-          <div class="cinematic-stage-ui">
-            <!-- Left Wing: Status, Real Title, CTAs & Features -->
-            <div class="stage-wing-left">
-              <div class="cinematic-status-pill">
-                <span class="status-live-dot"></span>
-                <span>PROYECTO PRINCIPAL EN DESARROLLO</span>
-                <span class="status-ver-badge">DEV V0.2.1</span>
-              </div>
+              <p class="arch-official-desc">
+                Supervivencia roguelite y acción 3D con cámara isométrica. Desbloquea personajes, evoluciona sus habilidades, equipa más de 100 amuletos y juega en solitario o cooperativo P2P por Steamworks.
+              </p>
 
-              <div class="stage-title-group">
-                <h3 class="stage-game-name">Arch: Origins of a king</h3>
-                <p class="stage-genre-line">
-                  <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
-                  <span>Roguelite Survivor & Acción 3D Isométrico</span>
-                </p>
-              </div>
-
-              <!-- CTA Buttons Row -->
-              <div class="stage-cta-actions">
-                <button class="stage-btn-dossier" (click)="scrollToTrailer()">
-                  <span class="btn-play-icon"><i class="fa-solid fa-play"></i></span>
-                  <span class="btn-text">VER AVANCES</span>
-                  <i class="fa-solid fa-arrow-down btn-arrow"></i>
-                </button>
-
-                <a [href]="featuredGame().githubUrl" target="_blank" rel="noopener noreferrer" class="stage-btn-repo">
-                  <i class="fa-brands fa-github"></i>
-                  <span>Repositorio</span>
+              <div class="arch-official-actions">
+                <a
+                  href="https://arch-game.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="arch-btn-lilac">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>WEB OFICIAL &amp; WIKI</span>
                 </a>
+
+                <a
+                  href="https://arch-game.vercel.app/wiki"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="arch-btn-dark">
+                  <i class="fa-solid fa-book"></i>
+                  <span>WIKI</span>
+                </a>
+
+                <a
+                  href="https://arch-game.vercel.app/api-docs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="arch-btn-dark">
+                  <i class="fa-solid fa-code"></i>
+                  <span>API PÚBLICA</span>
+                </a>
+
+                <button class="arch-btn-dark" (click)="scrollToTrailer()">
+                  <i class="fa-solid fa-play"></i>
+                  <span>VER AVANCES</span>
+                </button>
               </div>
 
-              <!-- Real Gameplay Features Chips -->
-              <div class="stage-feature-chips">
-                <span class="feat-chip"><i class="fa-solid fa-shield-halved text-amber-400"></i> Arturo (Antimagia)</span>
-                <span class="feat-chip"><i class="fa-solid fa-moon text-purple-400"></i> Morgana (Magia Oscura)</span>
-                <span class="feat-chip"><i class="fa-brands fa-steam text-cyan-400"></i> Co-op Steamworks P2P</span>
-                <span class="feat-chip"><i class="fa-solid fa-cube text-emerald-400"></i> Java 17 & libGDX 3D</span>
-              </div>
-            </div>
-
-            <!-- Right Wing: Clean Open 3D Cover PNG (No card, no background, open in bottom right) -->
-            <div class="stage-wing-right">
-              <div class="stage-direct-cover-wrap" (click)="scrollToTrailer()" title="Click para ver Avances">
-                <img 
-                  src="assets/images/portadavideo.webp" width="640" height="360" loading="lazy" decoding="async" 
-                  alt="Portada Oficial Arch: Origins of a king" 
-                  class="stage-direct-cover-png"
-                  onerror="this.src='assets/images/agusPerfil.webp'">
-                <div class="cover-hover-pill">
-                  <i class="fa-solid fa-play text-purple-400"></i>
-                  <span>Ver Avances</span>
-                </div>
-              </div>
+              <p class="arch-official-tagline">
+                ROGUELITE SURVIVOR &amp; ACCIÓN 3D ISOMÉTRICO
+              </p>
             </div>
           </div>
         </div>
 
         <!-- ======================================================== -->
-        <!-- SINOPSIS DEL JUEGO & AVANCES EN VÍDEO (YouTube)          -->
+        <!-- AVANCES EN VÍDEO (YouTube)                               -->
         <!-- ======================================================== -->
         <div id="arch-trailer-section" class="arch-trailer-showcase-container">
-          <!-- Game Lore & Summary Banner placed below showcase to not block anything -->
-          <div class="arch-game-summary-banner">
-            <div class="summary-banner-tag">
-              <i class="fa-solid fa-book-sparkles text-amber-400"></i>
-              <span>SINOPSIS DEL JUEGO</span>
-            </div>
-            <p class="summary-banner-text">
-              Supervivencia y acción 3D con cámara isométrica ambientada en magia artúrica. Encarna a Arturo con su mandoble de antimagia o a Morgana con sus rayos oscuros y grimorios arcanos para repeler hordas masivas en solitario o cooperativo Steamworks.
-            </p>
-          </div>
-
           <div class="trailer-header-bar">
             <div class="trailer-title-group">
               <span class="trailer-pulse-dot"></span>
