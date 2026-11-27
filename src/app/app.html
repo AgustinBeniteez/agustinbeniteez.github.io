@@ -384,19 +384,24 @@
 
           <div class="workbench-tabs">
             <button class="wb-tab-btn" [class.active]="activeTab() === 'all'" (click)="setTab('all')">
-              <span>✦ Todos</span>
+              <i class="fa-solid fa-shapes"></i>
+              <span>Todos</span>
             </button>
             <button class="wb-tab-btn" [class.active]="activeTab() === 'web'" (click)="setTab('web')">
-              <span>🌐 Web & Apps</span>
+              <i class="fa-solid fa-globe text-cyan-400"></i>
+              <span>Web & Apps</span>
             </button>
             <button class="wb-tab-btn" [class.active]="activeTab() === 'tools'" (click)="setTab('tools')">
-              <span>🧩 Herramientas & Extensiones</span>
+              <i class="fa-solid fa-puzzle-piece text-emerald-400"></i>
+              <span>Herramientas & Extensiones</span>
             </button>
             <button class="wb-tab-btn" (click)="scrollToSection('formacion-academica')">
-              <span>🎓 Formación</span>
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+              <span>Formación</span>
             </button>
             <button class="wb-tab-btn" (click)="scrollToSection('about-intro')">
-              <span>👤 Sobre Mí</span>
+              <i class="fa-solid fa-user text-sky-400"></i>
+              <span>Sobre Mí</span>
             </button>
           </div>
 
