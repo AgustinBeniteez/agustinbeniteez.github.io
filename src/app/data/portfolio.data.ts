@@ -168,44 +168,6 @@ export const PROJECTS_DATA: Project[] = [
     rotationDeg: -1.3
   },
   {
-    id: 'valorantdle',
-    title: 'Valorantdle',
-    subtitle: 'Web Game de Adivinanzas para la Comunidad',
-    year: '2024 - 2025',
-    category: 'web',
-    featured: false,
-    badge: 'WEB GAME INTERACTIVO',
-    stampText: 'VCT LIVE 2024',
-    tagline: 'Pon a prueba tus conocimientos tácticos: skins, agentes, audios y habilidades.',
-    description: 'Juego web interactivo basado en el universo de Valorant. Ofrece múltiples modos diarios como adivinar skins con zoom progresivo, agentes por pistas estadísticas, habilidades por iconos, reconocimiento de disparos a ciegas y ahorcado.',
-    loreOrDetails: 'Diseñado para ofrecer una experiencia rápida, adictiva y competitiva a la comunidad gamer. Maneja estado reactivo, almacenamiento local de rachas, carga eficiente de multimedia y diseño adaptado a móviles y escritorio.',
-    features: [
-      '5 modos de juego: Clásico, Habilidades, Siluetas, Audio de Skins y Modo Ahorcado.',
-      'Sistema de pistas inteligente con retroalimentación cromática en tiempo real.',
-      'Sincronización de estadísticas diarias y rachas sin necesidad de registro obligatorio.',
-      'Optimización de imágenes y audio para tiempos de carga inferiores a 1 segundo.'
-    ],
-    technologies: ['HTML5', 'CSS3 Moderno', 'JavaScript Vanilla', 'Node.js', 'Vercel CDN'],
-    role: 'Desarrollador Fullstack & Diseñador UI/UX',
-    status: 'Publicado y Jugable',
-    projectUrl: 'https://valorantdle-game.vercel.app',
-    githubUrl: 'https://github.com/AgustinBeniteez/valorantdle',
-    image: 'assets/images/projects/valorantdle-banner.webp',
-    gallery: [
-      'assets/images/projects/valorantdle-banner.webp',
-      'assets/images/Valorantdle-gallery1.webp',
-      'assets/images/Valorantdle-gallery2.webp'
-    ],
-    sketchType: 'valorantdle',
-    color: {
-      accent: '#ef4444',
-      bgBadge: '#fee2e2',
-      textBadge: '#991b1b',
-      border: '#dc2626'
-    },
-    rotationDeg: 1.5
-  },
-  {
     id: 'custom-browser-main-page',
     title: 'Custom Browser Main Page',
     subtitle: 'Extensión de Productividad para Chrome & Firefox',
@@ -237,6 +199,44 @@ export const PROJECTS_DATA: Project[] = [
       border: '#2563eb'
     },
     rotationDeg: -2.2
+  },
+  {
+    id: 'arch-origins-web',
+    title: 'Arch: Origins of a king',
+    subtitle: 'Web Oficial, Wiki Interactiva & API Docs',
+    year: '2024 - 2026',
+    category: 'web',
+    featured: false,
+    badge: 'WEB OFICIAL & WIKI',
+    stampText: 'VERCEL LIVE',
+    tagline: 'Sitio oficial con explorador de wiki, base de datos de ítems y documentación.',
+    description: 'Portal web oficial interactivo para el videojuego Arch: Origins of a king. Proporciona una interfaz inmersiva con temática artúrica y oscura, visualización de personajes, guía de mecánicas, catálogo completo de armas y amuletos, y acceso a la wiki y documentación de APIs.',
+    loreOrDetails: 'Desarrollado para brindar una experiencia inmersiva a los jugadores. Incluye música ambiental, selector de idiomas (ES / EN / JA), visor de fichas técnicas en tiempo real, efectos visuales pixel art y diseño totalmente adaptado a todo tipo de pantallas.',
+    features: [
+      'Explorador interactivo de la Wiki con detalles de lore, personajes, armas y amuletos.',
+      'Documentación de API y recursos del ecosistema del juego.',
+      'Soporte multi-idioma (Español, Inglés, Japonés).',
+      'Efectos de audio ambiental inmersivos y diseño adaptativo a móviles y escritorio.'
+    ],
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Web Audio API', 'Vercel'],
+    role: 'Desarrollador Web Frontend & Diseñador UI/UX',
+    status: 'Desplegado en Producción (Vercel)',
+    projectUrl: 'https://arch-game.vercel.app',
+    demoUrl: 'https://arch-game.vercel.app',
+    image: 'assets/images/projects/arch-game-web.webp',
+    gallery: [
+      'assets/images/projects/arch-game-web.webp',
+      'assets/images/arch/titleMenu.png',
+      'assets/images/arch/creditsBackground8.png'
+    ],
+    sketchType: 'king-game',
+    color: {
+      accent: '#a855f7',
+      bgBadge: '#f3e8ff',
+      textBadge: '#6b21a8',
+      border: '#9333ea'
+    },
+    rotationDeg: 1.2
   },
   {
     id: 'enma-manualidades',
@@ -275,6 +275,44 @@ export const PROJECTS_DATA: Project[] = [
       border: '#db2777'
     },
     rotationDeg: 2.1
+  },
+  {
+    id: 'valorantdle',
+    title: 'Valorantdle',
+    subtitle: 'Web Game de Adivinanzas para la Comunidad',
+    year: '2024 - 2025',
+    category: 'web',
+    featured: false,
+    badge: 'WEB GAME INTERACTIVO',
+    stampText: 'VCT LIVE 2024',
+    tagline: 'Pon a prueba tus conocimientos tácticos: skins, agentes, audios y habilidades.',
+    description: 'Juego web interactivo basado en el universo de Valorant. Ofrece múltiples modos diarios como adivinar skins con zoom progresivo, agentes por pistas estadísticas, habilidades por iconos, reconocimiento de disparos a ciegas y ahorcado.',
+    loreOrDetails: 'Diseñado para ofrecer una experiencia rápida, adictiva y competitiva a la comunidad gamer. Maneja estado reactivo, almacenamiento local de rachas, carga eficiente de multimedia y diseño adaptado a móviles y escritorio.',
+    features: [
+      '5 modos de juego: Clásico, Habilidades, Siluetas, Audio de Skins y Modo Ahorcado.',
+      'Sistema de pistas inteligente con retroalimentación cromática en tiempo real.',
+      'Sincronización de estadísticas diarias y rachas sin necesidad de registro obligatorio.',
+      'Optimización de imágenes y audio para tiempos de carga inferiores a 1 segundo.'
+    ],
+    technologies: ['HTML5', 'CSS3 Moderno', 'JavaScript Vanilla', 'Node.js', 'Vercel CDN'],
+    role: 'Desarrollador Fullstack & Diseñador UI/UX',
+    status: 'Publicado y Jugable',
+    projectUrl: 'https://valorantdle-game.vercel.app',
+    githubUrl: 'https://github.com/AgustinBeniteez/valorantdle',
+    image: 'assets/images/projects/valorantdle-banner.webp',
+    gallery: [
+      'assets/images/projects/valorantdle-banner.webp',
+      'assets/images/Valorantdle-gallery1.webp',
+      'assets/images/Valorantdle-gallery2.webp'
+    ],
+    sketchType: 'valorantdle',
+    color: {
+      accent: '#ef4444',
+      bgBadge: '#fee2e2',
+      textBadge: '#991b1b',
+      border: '#dc2626'
+    },
+    rotationDeg: 1.5
   },
   {
     id: 'melody-player',
