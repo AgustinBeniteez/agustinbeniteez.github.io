@@ -1,169 +1,68 @@
-import { Component, computed, signal, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DEVELOPER_PROFILE, EDUCATION_DATA, PROJECTS_DATA, SKILL_CATEGORIES } from './data/portfolio.data';
+import { PROJECTS_EN, EDUCATION_EN, EXPERIENCE_EN } from './data/portfolio.en';
+import { LanguageService } from './language.service';
+import { ParallaxDirective } from './parallax.directive';
+import { DeskComponent } from './art/desk.component';
+import { ChangeDetectionStrategy, Component, computed, inject, ElementRef, signal, viewChild } from '@angular/core';
+import { DEVELOPER_PROFILE, EDUCATION_DATA, EXPERIENCE_DATA, PROJECTS_DATA } from './data/portfolio.data';
 import { Project } from './models/project.model';
 import { ProjectModalComponent } from './components/project-modal/project-modal.component';
 import { CvModalComponent } from './components/cv-modal/cv-modal.component';
-import { SoundService } from './services/sound.service';
-
-gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [ProjectModalComponent, CvModalComponent],
+  imports: [ProjectModalComponent, CvModalComponent, ParallaxDirective, DeskComponent],
   templateUrl: './app.html',
-  styleUrls: ['./app.css'],
+  styleUrls: ['./app.css', './game-cover.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class App implements OnDestroy {
-  // Data
+export class App {
+  readonly language = inject(LanguageService);
   readonly profile = DEVELOPER_PROFILE;
-  readonly allProjects = PROJECTS_DATA;
-  readonly skillCategories = SKILL_CATEGORIES;
-  readonly educationList = EDUCATION_DATA;
-
-  // State Signals
-  readonly portfolioMode = signal<'web' | 'game'>('web');
-  readonly selectedProject = signal<Project | null>(null);
-  readonly isCvModalOpen = signal<boolean>(false);
-  readonly activeTab = signal<'all' | 'game' | 'web' | 'tools' | 'about'>('all');
-
-  // Active Tool in Figma Toolbar
-  readonly activeTool = signal<'cursor' | 'frame' | 'pen' | 'text' | 'hand' | 'code'>('cursor');
-
-  // Official Arch showcase artworks (rotating in Game Mode)
-  readonly archArtworks = [
-    'assets/images/arch/creditsBackground8.png',
-    'assets/images/arch/creditsBackground7.png',
-    'assets/images/arch/creditsBackground6.png',
-    'assets/images/arch/creditsBackground13.png'
-  ];
-  readonly activeArchArtIndex = signal(0);
-  readonly activeArchArtwork = computed(() => this.archArtworks[this.activeArchArtIndex()]);
-
-  public sound = inject(SoundService);
-
-  private archRotateTimer?: ReturnType<typeof setInterval>;
-
-  ngOnDestroy(): void {
-    if (this.archRotateTimer) clearInterval(this.archRotateTimer);
-  }
-
-  // Web Projects (Only web projects, tools and extensions - game is exclusive to Modo Juegos)
-  readonly webProjects = computed(() => {
-    const tab = this.activeTab();
-    const allWeb = this.allProjects.filter(p => p.id !== 'arch-origins-of-a-king');
-    if (tab === 'all') return allWeb;
-    if (tab === 'web') return allWeb.filter(p => p.category === 'web');
-    if (tab === 'tools') return allWeb.filter(p => p.category === 'extension' || p.category === 'tool');
-    return allWeb;
+  readonly education = computed(() => this.language.english()
+    ? [...EDUCATION_DATA].reverse().map(item => ({ ...item, ...EDUCATION_EN[item.id] }))
+    : [...EDUCATION_DATA].reverse());
+  readonly experience = computed(() => this.language.english()
+    ? EXPERIENCE_DATA.map(item => ({ ...item, ...EXPERIENCE_EN[item.id] }))
+    : EXPERIENCE_DATA);
+  private readonly catalog = computed(() => this.language.english()
+    ? PROJECTS_DATA.map(item => ({ ...item, ...PROJECTS_EN[item.id] }))
+    : PROJECTS_DATA);
+  readonly game = computed(() => this.catalog().find(project => project.category === 'game')!);
+  readonly projects = computed(() => this.catalog().filter(project => project.category !== 'game'));
+  readonly filters = [
+    { id: 'all', label: 'Todos', en: 'All' },
+    { id: 'web', label: 'Web y apps', en: 'Web & apps' },
+    { id: 'tools', label: 'Herramientas', en: 'Tools' }
+  ] as const;
+  readonly filter = signal<'all' | 'web' | 'tools'>('all');
+  readonly visibleProjects = computed(() => {
+    const filter = this.filter();
+    if (filter === 'all') return this.projects();
+    return this.projects().filter(project => filter === 'web'
+      ? project.category === 'web'
+      : project.category === 'extension' || project.category === 'tool');
   });
 
-  // Featured Game Project ("Arch Origins Of A King") - Used exclusively in Game Mode
-  readonly featuredGame = computed(() => {
-    return this.allProjects.find(p => p.id === 'arch-origins-of-a-king') || this.allProjects[0];
-  });
+  readonly gameMode = signal(['#arch', '#juego', '#arch-trailer-section'].includes(location.hash));
+  readonly menuOpen = signal(false);
+  readonly artwork = signal(0);
+  readonly illustrations = [8, 7, 6, 13].map(id => 'assets/images/arch/creditsBackground' + id + '.webp');
+  readonly playVideo = signal(false);
+  readonly detail = signal<Project | 'cv' | null>(null);
+  private readonly modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
 
-  // Backward-compatible alias for template
-  readonly otherProjects = computed(() => {
-    return this.webProjects();
-  });
-
-  // Navigation & Project Modal
-  openProject(project: Project): void {
-    this.sound.playPaperFlip();
-    this.selectedProject.set(project);
+  toggleMode(): void {
+    this.menuOpen.set(false);
+    this.playVideo.set(false);
+    this.artwork.set(0);
+    this.gameMode.update(active => !active);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  closeProject(): void {
-    this.sound.playPaperFlip();
-    this.selectedProject.set(null);
-  }
-
-  // Curriculum Vitae Modal
-  openCvModal(): void {
-    this.sound.playPaperFlip();
-    this.isCvModalOpen.set(true);
-  }
-
-  closeCvModal(): void {
-    this.sound.playPaperFlip();
-    this.isCvModalOpen.set(false);
-  }
-
-  setPortfolioMode(mode: 'web' | 'game'): void {
-    this.sound.playPaperFlip();
-    this.portfolioMode.set(mode);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    if (this.archRotateTimer) {
-      clearInterval(this.archRotateTimer);
-      this.archRotateTimer = undefined;
-    }
-
-    if (mode === 'game') {
-      this.activeArchArtIndex.set(0);
-      setTimeout(() => {
-        const tl = gsap.timeline({
-          onComplete: () => {
-            this.archRotateTimer = setInterval(() => {
-              gsap.to('.arch-hero-art-img', {
-                opacity: 0,
-                x: -20,
-                duration: 0.35,
-                ease: 'power2.in',
-                onComplete: () => {
-                  this.activeArchArtIndex.update(i => (i + 1) % this.archArtworks.length);
-                  gsap.fromTo(
-                    '.arch-hero-art-img',
-                    { opacity: 0, x: 20 },
-                    { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }
-                  );
-                }
-              });
-            }, 3800);
-          }
-        });
-
-        tl.set('.arch-intro-sword-bg', { opacity: 0, scale: 1.08 })
-          .set('.arch-intro-center-logo', { opacity: 0, scale: 0.88 })
-          .set('.arch-hero-art-col', { opacity: 0, x: -48, scale: 1.04 })
-          .set('.arch-hero-info-col', { opacity: 0, x: 32 })
-          .to('.arch-intro-sword-bg', { opacity: 0.92, scale: 1, duration: 0.6, ease: 'power2.out' })
-          .to('.arch-intro-center-logo', { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, '-=0.35')
-          .to('.arch-intro-center-logo', { opacity: 0, scale: 0.9, duration: 0.38, delay: 0.45, ease: 'power2.in' })
-          .to('.arch-intro-sword-bg', { opacity: 0, scale: 1.05, duration: 0.65, ease: 'power2.inOut' }, '-=0.25')
-          .to('.arch-hero-art-col', { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: 'power3.out' }, '-=0.45')
-          .to('.arch-hero-info-col', { opacity: 1, x: 0, duration: 0.75, ease: 'power3.out' }, '-=0.6');
-      }, 30);
-    }
-  }
-
-  setTab(tab: 'all' | 'game' | 'web' | 'tools' | 'about'): void {
-    this.sound.playChime();
-    this.activeTab.set(tab);
-  }
-
-  setTool(tool: 'cursor' | 'frame' | 'pen' | 'text' | 'hand' | 'code'): void {
-    this.sound.playChime();
-    this.activeTool.set(tool);
-  }
-
-  scrollToSection(id: string): void {
-    this.sound.playChime();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  scrollToTrailer(): void {
-    this.sound.playChime();
-    const el = document.getElementById('arch-trailer-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+  openDetail(detail: Project | 'cv'): void {
+    this.menuOpen.set(false);
+    this.detail.set(detail);
+    this.modal().nativeElement.showModal();
   }
 }

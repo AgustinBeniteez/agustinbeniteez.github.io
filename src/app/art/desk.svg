@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1728 576" preserveAspectRatio="none"
+     fill="none" stroke="#20171b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Tablero y luz de la ventana -->
+  <path fill="#b67649" d="M-3 268H1731V1600H-3Z"/>
+  <g stroke="none">
+    <path fill="#dfa164" d="M456 270H596L916 396L635 378ZM733 270H844L1451 576L2310 1080H2120L1292 576Z"/>
+    <path fill="#c88853" d="M1130 270H1412L1730 434V553Z"/>
+    <path fill="#8d5137" d="M-2 270H232L-2 368ZM1500 270H1730V360Z"/>
+  </g>
+  <path stroke="#865135" stroke-width="2.6" d="M-2 425Q54 419 112 423M493 293L600 292M551 352Q589 348 666 352L695 351M736 300L800 298M903 340Q959 334 1038 343M962 318L984 319M938 478Q995 481 1050 477L1111 477M561 529Q648 534 708 529L777 530M658 511L703 511M1120 549Q1178 545 1244 548L1328 545M1530 427L1692 424M-2 698Q198 688 274 699L382 697M396 764L550 762M1132 653Q1294 642 1477 656L1570 655M1495 799L1689 784"/>
+  <g class="books" transform="translate(-81 80) scale(.595 .75)">
+    <!-- Manga inferior. Cada cubierta se proyecta sobre el plano de su libro. -->
+    <path fill="#703b2e" opacity=".58" stroke="none" d="M30 494L185 305L528 328L618 459L359 555L76 518Z"/>
+    <path fill="#a5ad39" d="M67 467L350 506L463 286V320L350 541L67 502Z"/>
+    <path fill="#fff1d2" d="M70 469L350 506L461 290V316L350 536L70 498Z"/>
+    <path fill="#d3b694" d="M350 506L461 290V316L350 536Z"/>
+    <path stroke="#aa8a6c" stroke-width="1.8" d="M83 490L180 503M161 493L307 513M271 518L335 527"/>
+    <image href="assets/images/desk/el-chico.webp" width="1" height="1" preserveAspectRatio="none" transform="matrix(283 39 -113 220 180 247)"/>
+    <path d="M180 247L463 286L350 506L67 467Z"/>
+    <path stroke="#34341e" stroke-width="2" d="M192 249L79 468"/>
+    <path fill="#312127" opacity=".4" stroke="none" d="M173 303L366 273L463 286L350 506L280 496Z"/>
+    <g transform="translate(19 0)">
+      <!-- Los diarios de la boticaria -->
+      <path fill="#42786a" d="M206 267L466 209L582 416V449L322 508L206 301Z"/>
+      <path fill="#fff2d6" d="M322 474L579 417V444L322 502Z"/>
+      <path fill="#78af9c" d="M206 267L322 474V508L206 301Z"/>
+      <path stroke="#c3a884" stroke-width="1.7" d="M334 484L431 462M386 482L506 455M488 448L563 431"/>
+      <path stroke="#c2dbad" stroke-width="4" d="M220 303L229 319M291 431L302 450"/>
+      <image href="assets/images/desk/boticaria.webp" width="1" height="1" preserveAspectRatio="none" transform="matrix(260 -58 116 207 206 267)"/>
+      <path d="M206 267L466 209L582 416L322 474Z"/>
+      <path stroke="#254639" stroke-width="1.6" opacity=".65" d="M218 265L334 471"/>
+    </g>
+  </g>
+
+  <!-- Tableta gráfica, con el conector en el borde más cercano de la mesa. -->
+  <g class="tablet">
+    <path fill="#67372c" opacity=".55" stroke="none" d="M338 309L737 328L716 537Q712 560 681 558L261 517Q232 514 245 494Z"/>
+    <path fill="#ab342e" d="M263 475L349 307L746 326L746 337L706 533Q703 546 684 545L277 504Q258 502 261 485Z"/>
+    <path fill="#ff624c" d="M346 296Q352 281 371 283L728 307Q750 308 746 326L706 519Q703 534 683 532L276 492Q255 490 263 473Z"/>
+    <path fill="#343139" stroke="none" d="M354 299Q358 289 372 290L727 314Q739 315 737 325L707 474L288 436Z"/>
+    <path fill="#434047" stroke="none" d="M354 299Q358 289 372 290L517 300L380 444L288 436Z"/>
+    <path fill="#25232b" stroke="none" d="M285 442L705 480L697 517Q696 526 683 525L278 485Q268 484 272 474Z"/>
+    <path stroke="#ff9a79" d="M286 495L437 510M520 518L643 530"/>
+    <path stroke="#e1dcd7" stroke-width="4" d="M376 325L380 316L394 317M683 337L698 338L696 348M333 402L328 414L344 415M654 441L672 443L675 431"/>
+    <path fill="#f3e8d9" stroke="none" d="M303 460a4 3 0 1 0 8 0a4 3 0 1 0-8 0"/>
+    <g transform="matrix(-1 -.07 -.34 .75 580 314)" stroke="#eee9e4" stroke-width="2.8">
+      <path d="M0 0L12 12M0 12L12 0M17 0V12H26Q31 12 31 8Q31 5 26 5H17M35 6H42M47 0V12H56Q61 12 61 8Q61 5 56 5H47M78 12H66V0H78M66 6H76M83 0V12L96 0V12"/>
+    </g>
+    <!-- Lápiz en diagonal y botón lateral -->
+    <g transform="translate(395 332) rotate(28)">
+      <path fill="#17141e" opacity=".65" stroke="none" d="M2 5L39 -3H264Q285 1 267 21H40Z"/>
+      <path fill="#383842" d="M8 0L37 -11H265C280 -11 280 11 265 11H37Z"/>
+      <path fill="#807d89" stroke="none" d="M36 -9H264Q271 -9 272 -4L37 -3L13 0Z"/>
+      <path fill="#484650" d="M8 0L37 -11Q31 0 37 11Z"/>
+      <path stroke="#151419" stroke-width="4" d="M0 0H9"/>
+      <path stroke="#807b84" stroke-width="2" d="M161 -9Q157 0 161 9"/>
+      <path fill="#1e1c24" stroke-width="2" d="M58 -8H109Q114 -8 112 -2H56Q54 -7 58 -8Z"/>
+    </g>
+    <path stroke-width="10" d="M460 527C348 514 368 607 242 623S34 649 -85 742"/>
+    <path stroke="#514d52" stroke-width="4" d="M460 526C348 513 368 606 242 622S34 648 -85 741"/>
+    <path fill="#413f46" d="M448 518L473 520L475 509L501 512L497 535L445 532Z"/>
+    <path stroke="#827c82" stroke-width="2.5" d="M452 521L449 529M458 522L455 529M464 522L461 530"/>
+  </g>
+
+  <g transform="translate(26 18) scale(.92)">
+    <!-- Cartucho de Arch -->
+    <path fill="#713b2c" opacity=".54" stroke="none" d="M1013 322L1200 294L1287 398L1092 437Z"/>
+    <path fill="#79747b" d="M1034 292L1208 268L1278 377V398L1104 423L1034 314Z"/>
+    <path fill="#b5acac" d="M1034 292L1208 268L1278 377L1104 402Z"/>
+    <path fill="#8c858c" d="M1054 289L1184 271L1254 380L1124 399Z"/>
+    <path stroke="#49414b" stroke-width="2" d="M1062 301L1086 298M1069 312L1093 309M1076 323L1100 320M1083 334L1107 331M1090 345L1114 342M1097 356L1121 353M1104 367L1128 364M1111 378L1135 375"/>
+    <image href="assets/images/desk/arch.webp" width="1" height="1" preserveAspectRatio="none" transform="matrix(92 -13 60 93 1085 285)"/>
+    <path d="M1085 285L1177 272L1237 365L1145 378Z"/>
+    <path d="M1104 402V423M1124 399V420M1254 380V401"/>
+    <path fill="#241f29" d="M1137 403L1240 388V395L1137 410Z"/>
+  </g>
+
+  <!-- Portátil abierto hacia el personaje. La tapa oculta parte del teclado. -->
+  <g class="laptop" transform="translate(134 0) scale(.9 1)">
+    <path fill="#683928" opacity=".53" stroke="none" d="M1194 350L1481 287L1736 423L1736 442L1364 548Q1349 551 1339 538Z"/>
+    <!-- Base, panel táctil y teclas vistos desde el lateral -->
+    <path fill="#817885" d="M1200 331L1478 268L1682 409V416Q1682 423 1671 426L1362 519Q1350 523 1342 513L1203 347Q1199 342 1200 331Z"/>
+    <path fill="#c6bdba" d="M1204 328L1478 268L1682 409L1350 508L1203 335Q1197 330 1204 328Z"/>
+    <path fill="#a69d9f" stroke="#685e6b" stroke-width="2" d="M1303 316L1403 294L1446 329L1343 353Z"/>
+    <path fill="#423c4a" d="M1269 383L1530 320L1636 395L1352 476Z"/>
+    <path stroke-width="2.5" d="M1287 404L1553 336M1308 427L1580 356M1329 450L1606 374M1305 375L1391 465M1339 366L1429 454M1394 377L1466 444"/>
+    <path stroke-width="4" d="M1270 421L1288 442M1298 453L1309 468"/>
+    <!-- Borde, cara exterior de la tapa y bisagra -->
+    <path fill="#655c70" d="M1340 496L1385 264Q1387 252 1401 250L1724 181Q1736 179 1742 192L1682 409L1350 508Z"/>
+    <path fill="#a39ba6" d="M1350 508L1395 271Q1397 259 1409 256L1730 188Q1747 185 1740 201L1682 409Z"/>
+    <path fill="#b9b1b8" stroke="none" d="M1398 271Q1400 261 1410 259L1543 231L1360 471Z"/>
+    <path stroke="#dbd0ca" stroke-width="3" d="M1398 282L1400 270Q1401 263 1412 261L1568 228"/>
+    <path fill="#504957" d="M1394 495L1396 483L1649 410L1647 420Z"/>
+    <path stroke="#3b3246" stroke-width="10" d="M1521 337L1498 357L1514 367M1592 319L1607 329L1585 348"/>
+    <path stroke="#713e84" stroke-width="10" d="M1569 319L1538 367"/>
+    <!-- Pegatinas sobre la tapa. Los recortes siguen el borde blanco de cada diseño. -->
+    <defs>
+      <clipPath id="sticker-js">
+        <rect x="24" y="11" width="151" height="150" rx="14"/>
+      </clipPath>
+      <clipPath id="sticker-chinatsu">
+        <path d="M85 529V474Q85 453 115 462L133 436Q135 411 161 389Q94 308 163 316C115 177 180 65 298 58C410 50 453 153 459 267Q492 259 495 298L513 323V529Q513 542 498 542H98Q85 542 85 529Z"/>
+      </clipPath>
+      <clipPath id="sticker-maomao">
+        <path d="M105 383Q70 392 58 333Q26 228 132 179Q139 143 185 155Q215 138 241 146Q268 72 373 61Q406 7 459 40Q488 61 479 102Q512 136 507 207Q504 238 529 276Q603 399 566 441Q536 475 495 445L512 499L501 518Q530 565 479 585Q463 612 402 595L362 587Q304 605 275 585Q243 607 210 590Q130 613 126 554L130 484Q110 476 107 423L113 403Z"/>
+      </clipPath>
+      <clipPath id="sticker-java">
+        <path d="M242 276C138 163 325 169 304 83Q301 62 321 65Q359 84 324 158Q383 125 379 159C374 178 297 192 329 234Q354 265 323 295L356 290C398 238 503 317 356 376L347 398Q379 400 384 393Q405 382 419 411Q455 430 405 456C341 483 188 479 174 450C76 446 141 386 197 388L203 370Q178 362 190 334C111 314 186 273 242 276Z"/>
+      </clipPath>
+    </defs>
+    <g class="stickers" stroke="none">
+      <g transform="translate(1453 297) matrix(1 -.22 -.2 1 0 0) rotate(-6) scale(.46) translate(-100 -86)">
+        <image href="assets/images/desk/javascript.webp" width="197" height="177" clip-path="url(#sticker-js)"/>
+      </g>
+      <g transform="translate(1667 261) matrix(1 -.22 -.25 1 0 0) rotate(2) scale(.19) translate(-300 -300)">
+        <image href="assets/images/desk/chinatsu.webp" width="600" height="600" clip-path="url(#sticker-chinatsu)"/>
+      </g>
+      <g transform="translate(1436 400) matrix(1 -.26 -.2 1 0 0) rotate(6) scale(.205) translate(-315 -315)">
+        <image href="assets/images/desk/maomao-jinshi.webp" width="630" height="630" clip-path="url(#sticker-maomao)"/>
+      </g>
+      <g transform="translate(1634 363) matrix(1 -.28 -.25 1 0 0) rotate(-2) scale(.194) translate(-277 -277)">
+        <image href="assets/images/desk/java.webp" width="554" height="554" clip-path="url(#sticker-java)"/>
+      </g>
+    </g>
+  </g>
+</svg>

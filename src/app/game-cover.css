@@ -1,0 +1,140 @@
+.game-mode .site-header {
+  background: linear-gradient(#130f23bd, transparent);
+}
+.game-mode .mode {
+  background: #1c1432a6;
+  box-shadow: none;
+}
+.game-mode .mode:hover { background: #513367; }
+
+.game-cover {
+  background: #39284e;
+  color: #fff7e2;
+}
+.camp, .magic, .game-cover::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.camp { inset: -24px -32px; }
+.camp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 20%, #140b2899 95%),
+    linear-gradient(#2920434d, #3c205d42 55%, #2a143d88);
+}
+.game-lettering {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(94cqw, 183cqh);
+  container-type: inline-size;
+}
+#game-title {
+  font: 400 26cqw/1 'Bitmgothic', Georgia, serif;
+  text-shadow: 0 .025em #70518a, 0 .042em #21132f, 0 .055em .045em #160f25a6;
+}
+.arch-name, .arch-subtitle {
+  display: grid;
+  grid-template-columns: 35% 35%;
+  justify-content: space-between;
+  text-align: center;
+}
+@media (min-width: 1001px) and (aspect-ratio > 5/4) {
+  .arch-name {
+    /* El hueco sigue la altura del retrato y deja el borde de ambas letras tras el pelo. */
+    justify-content: center;
+    column-gap: clamp(10%, 36cqh - 6cqw, 19%);
+    translate: .55cqw 0;
+  }
+}
+.arch-subtitle {
+  font-size: 7.25cqw;
+  color: #edd4ff;
+  text-shadow: 0 .06em #5e307b, 0 .1em #21132f, 0 .12em .12em #160f25;
+  white-space: nowrap;
+}
+.morgana {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  translate: -48% 0;
+  height: min(86cqh, 57cqw);
+  aspect-ratio: 702 / 942;
+  pointer-events: none;
+}
+.morgana img { height: 100%; width: 100%; }
+.game-cover::after {
+  content: '';
+  top: 68%;
+  background: linear-gradient(transparent, #15111eba 74%, var(--surface));
+}
+.magic { z-index: 1; }
+.crystal {
+  position: absolute;
+  width: min(4.5cqw, 8cqh);
+  filter: drop-shadow(0 0 10px #d791ff8c) brightness(1.38);
+}
+.crystal:first-child { left: 8%; top: 79%; rotate: -23deg; }
+.crystal:nth-child(2) { right: 12%; top: 16%; rotate: 24deg; width: min(3cqw, 5cqh); }
+.crystal:nth-child(3) { right: 23%; top: 79%; rotate: 15deg; width: min(2.4cqw, 4cqh); }
+.sparks, .sparks::after {
+  position: absolute;
+  width: clamp(3px, .4cqw, 7px);
+  aspect-ratio: 1;
+  color: #f0caff;
+  background: currentColor;
+  box-shadow: 12cqw 22cqh, 24cqw 9cqh, 32cqw 75cqh, 6cqw 59cqh, 42cqw 12cqh,
+              65cqw 27cqh, 68cqw 86cqh, 84cqw 69cqh, 96cqw 39cqh, 52cqw 92cqh;
+}
+.sparks::after {
+  content: '';
+  left: 5cqw;
+  top: 11cqh;
+  width: 60%;
+  color: #fff3bb;
+}
+.explore-game {
+  position: absolute;
+  z-index: 2;
+  bottom: 3%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  font-size: clamp(16px, 2.4cqh, 22px);
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 6px #10071f;
+  white-space: nowrap;
+}
+.explore-game svg { color: #e4b7ff; }
+
+@media (max-aspect-ratio: 5/4) {
+  .game-lettering { top: max(11.5cqh, 70px); width: min(92cqw, 80cqh); }
+  #game-title { font-size: 32cqw; text-align: center; }
+  .arch-name, .arch-subtitle { display: block; }
+  .arch-subtitle { font-size: 10cqw; }
+  .morgana { height: min(86cqh - min(35cqh, 38cqw), 66cqh, 145cqw); }
+  .game-cover::after { top: 74%; }
+  .crystal:first-child { left: 6%; top: 55%; width: 7cqw; }
+  .crystal:nth-child(2) { top: 12%; right: 6%; width: 5cqw; }
+  .crystal:nth-child(3) { right: 8%; top: 72%; width: 4cqw; }
+}
+@media (max-height: 580px) and (aspect-ratio > 5/4) {
+  .game-mode .header-inner { min-height: 56px; }
+  .game-lettering { top: 22%; width: min(94cqw, 159cqh); }
+  .crystal:first-child, .crystal:nth-child(3) { top: 84%; }
+  .crystal:nth-child(2) { top: 20%; }
+  .explore-game { bottom: 1%; gap: 6px; }
+}

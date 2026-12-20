@@ -1,426 +1,51 @@
-<div class="modal-backdrop" (click)="closeModal()">
-  <!-- Modal Window: 2-Column Split (Left: Title + Portada + Tags + Buttons | Right: Contenido) -->
-  <div 
-    class="modal-card" 
-    [style.--proj-accent]="project.color.accent"
-    [style.--proj-border]="project.color.border"
-    [style.--proj-bg-badge]="project.color.bgBadge"
-    [style.--proj-text-badge]="project.color.textBadge"
-    (click)="$event.stopPropagation()">
-
-    <!-- Close Button (Top-Right) -->
-    <button class="modal-close-btn" (click)="closeModal()" aria-label="Cerrar modal" title="Cerrar (Esc)">
-      <i class="fa-solid fa-xmark"></i>
+@let en = language.english();
+@let item = project();
+<header>
+  <div>
+    <small>{{ item.year }} · {{ item.subtitle }}</small>
+    <h2>{{ item.title }}</h2>
+  </div>
+  <button [attr.aria-label]="en ? 'Close details' : 'Cerrar ficha'" (click)="close.emit()">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg>
+  </button>
+</header>
+<div class="body">
+  <div class="gallery">
+    <div class="stage">
+      <img [src]="images()[imageIndex()]" [alt]="item.title + (en ? ', screenshot ' : ', captura ') + (imageIndex() + 1)" decoding="async">
+    </div>
+    @if (images().length > 1) {
+      <div class="controls" role="group" [attr.aria-label]="en ? 'Gallery' : 'Galería'" (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
+        <button [attr.aria-label]="en ? 'Previous screenshot' : 'Captura anterior'" (click)="move(-1)">←</button>
+        <span aria-live="polite">{{ imageIndex() + 1 }} / {{ images().length }}</span>
+        <button [attr.aria-label]="en ? 'Next screenshot' : 'Captura siguiente'" (click)="move(1)">→</button>
+      </div>
+    }
+    <div class="links">
+      @if (item.projectUrl || item.demoUrl; as url) {
+        <a [href]="url" target="_blank" rel="noopener">{{ item.category === 'game' ? (en ? 'Official site' : 'Web oficial') : (en ? 'View project' : 'Ver proyecto') }} ↗</a>
+      }
+      @if (item.githubUrl) {
+        <a [href]="item.githubUrl" target="_blank" rel="noopener">GitHub ↗</a>
+      }
+    </div>
+  </div>
+  <div>
+    <p>{{ item.description }}</p>
+    <h3>{{ en ? 'Technologies' : 'Tecnologías' }}</h3>
+    <ul class="tech">
+      @for (tech of item.technologies; track tech) { <li>{{ tech }}</li> }
+    </ul>
+    <button class="details" [attr.aria-expanded]="expanded()" aria-controls="details" (click)="expanded.set(!expanded())">
+      {{ en ? 'Development details' : 'Detalles del desarrollo' }} <span>{{ expanded() ? '−' : '+' }}</span>
     </button>
-
-    <!-- Modal Content Grid (Left & Right Split) -->
-    <div class="modal-split-grid">
-
-      <!-- ======================================================== -->
-      <!-- LEFT COLUMN: TITULO ("Nombre"), PORTADA, TAGS & BOTONES   -->
-      <!-- ======================================================== -->
-      <div class="modal-left-col">
-        
-        <!-- Header Info: Badges & Title ("Nombre" in sketch) -->
-        <div class="left-header-block">
-          <div class="left-badges-row">
-            <span class="left-badge-category" [style.backgroundColor]="project.color.bgBadge" [style.color]="project.color.textBadge">
-              <i class="fa-solid fa-shapes mr-1"></i>
-              <span>{{ project.badge }}</span>
-            </span>
-            <span class="left-badge-year">
-              <i class="fa-regular fa-calendar mr-1"></i>
-              <span>{{ project.year }}</span>
-            </span>
-          </div>
-
-          <!-- Project Title: Prominent "Nombre" -->
-          <h1 class="left-project-title">{{ project.title }}</h1>
-          <p class="left-project-subtitle">{{ project.subtitle }}</p>
-        </div>
-
-        <!-- Tilted Cover Showcase with Corner Pins (Portado con chinchetas) -->
-        <div class="left-cover-container">
-          <div class="tilted-cover-frame">
-            <!-- 4 Corner Pins as sketched -->
-            <span class="corner-pin pin-tl"></span>
-            <span class="corner-pin pin-tr"></span>
-            <span class="corner-pin pin-bl"></span>
-            <span class="corner-pin pin-br"></span>
-
-            <!-- Main Cover Artwork Image -->
-            <div 
-              class="cover-image-viewport" 
-              (click)="galleryImages.length > 1 ? setTab('sketch') : null"
-              [title]="galleryImages.length > 1 ? 'Haz clic para ver más capturas' : project.title">
-              @if (selectedImage || project.image) {
-                <img 
-                  [src]="selectedImage || project.image" 
-                  [alt]="project.title" 
-                  class="cover-image-img"
-                  width="700"
-                  height="400"
-                  decoding="async">
-              } @else {
-                <div class="cover-image-fallback">
-                  <app-doodle-sketch type="extension" size="lg"></app-doodle-sketch>
-                </div>
-              }
-
-              <!-- Subtle Glass Specular Overlay -->
-              <div class="cover-glass-overlay"></div>
-
-              @if (galleryImages.length > 1) {
-                <div class="cover-gallery-hint">
-                  <i class="fa-solid fa-images mr-1"></i>
-                  <span>{{ galleryImages.length }} fotos</span>
-                </div>
-              }
-            </div>
-
-            <!-- Stamp Seal on Cover Corner -->
-            <div class="cover-seal-tag" [style.borderColor]="project.color.border">
-              <span>{{ project.stampText }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tags Row below the cover (Chips as sketched) -->
-        <div class="left-tags-row">
-          @for (tech of project.technologies.slice(0, 3); track tech) {
-            <span class="project-tag-pill">
-              <i class="fa-solid fa-cube chip-icon"></i>
-              <span>{{ tech }}</span>
-            </span>
-          }
-          @if (project.technologies.length > 3) {
-            <button 
-              type="button" 
-              class="project-tag-more" 
-              (click)="setTab('tech')" 
-              title="Ver todas las tecnologías">
-              +{{ project.technologies.length - 3 }}
-            </button>
-          }
-        </div>
-
-        <!-- Action Buttons: 2 side-by-side at bottom left (As sketched) -->
-        <div class="left-actions-row">
-          @if (project.projectUrl && project.projectUrl !== '#') {
-            <a 
-              [href]="project.projectUrl" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="action-btn-primary">
-              <i class="fa-solid" [class.fa-play]="project.category === 'game'" [class.fa-arrow-up-right-from-square]="project.category !== 'game'"></i>
-              <span>{{ project.category === 'game' ? 'Jugar / Probar' : 'Ver Proyecto' }}</span>
-            </a>
-          } @else if (project.demoUrl && project.demoUrl !== '#') {
-            <a 
-              [href]="project.demoUrl" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="action-btn-primary">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              <span>Ver Demo</span>
-            </a>
-          } @else {
-            <button type="button" class="action-btn-primary disabled-btn" disabled>
-              <i class="fa-solid fa-code-commit"></i>
-              <span>En Proceso</span>
-            </button>
-          }
-
-          @if (project.githubUrl) {
-            <a 
-              [href]="project.githubUrl" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="action-btn-secondary">
-              <i class="fa-brands fa-github"></i>
-              <span>Repositorio</span>
-            </a>
-          } @else {
-            <span class="action-btn-secondary disabled-pill">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>Código Privado</span>
-            </span>
-          }
-        </div>
-
-      </div>
-
-      <!-- ======================================================== -->
-      <!-- RIGHT COLUMN: EL CONTENIDO (Rounded Card Container)     -->
-      <!-- ======================================================== -->
-      <div class="modal-right-col">
-        <div class="right-content-card">
-
-          <!-- Right Content Top Navigation Tabs -->
-          <nav class="content-nav-tabs">
-            <button 
-              class="nav-tab-pill" 
-              [class.active]="activeTab === 'overview'" 
-              (click)="setTab('overview')">
-              <i class="fa-solid fa-compass"></i>
-              <span>Visión General</span>
-            </button>
-            <button 
-              class="nav-tab-pill" 
-              [class.active]="activeTab === 'lore'" 
-              (click)="setTab('lore')">
-              <i class="fa-solid fa-diagram-project"></i>
-              <span>{{ project.category === 'game' ? 'Historia & Mecánicas' : 'Detalles & Arquitectura' }}</span>
-            </button>
-            <button 
-              class="nav-tab-pill" 
-              [class.active]="activeTab === 'tech'" 
-              (click)="setTab('tech')">
-              <i class="fa-solid fa-code"></i>
-              <span>Stack & Specs</span>
-            </button>
-            @if (galleryImages.length > 0) {
-              <button 
-                class="nav-tab-pill" 
-                [class.active]="activeTab === 'sketch'" 
-                (click)="setTab('sketch')">
-                <i class="fa-solid fa-images"></i>
-                <span>Capturas ({{ galleryImages.length }})</span>
-              </button>
-            }
-          </nav>
-
-          <!-- Scrollable Pane Body -->
-          <div class="content-pane-scroll">
-            @switch (activeTab) {
-
-              <!-- ============================================== -->
-              <!-- TAB 1: VISIÓN GENERAL                           -->
-              <!-- ============================================== -->
-              @case ('overview') {
-                <div class="tab-pane-view">
-
-                  <!-- Tagline Pitch Quote Callout -->
-                  @if (project.tagline) {
-                    <div class="content-tagline-quote">
-                      <i class="fa-solid fa-quote-left quote-mark"></i>
-                      <p class="tagline-phrase">“{{ project.tagline }}”</p>
-                    </div>
-                  }
-
-                  <!-- Project Synopsis -->
-                  <div class="content-section-box">
-                    <h3 class="section-heading">
-                      <i class="fa-solid fa-align-left text-cyan-400 mr-2"></i>
-                      <span>Sinopsis del Proyecto</span>
-                    </h3>
-                    <p class="section-text-body">{{ project.description }}</p>
-                  </div>
-
-                  <!-- Key Highlights / Puntos Clave -->
-                  @if (project.features && project.features.length > 0) {
-                    <div class="content-section-box">
-                      <h3 class="section-heading">
-                        <i class="fa-solid fa-sparkles text-amber-400 mr-2"></i>
-                        <span>Puntos Clave de Diseño & Desarrollo:</span>
-                      </h3>
-                      <ul class="highlights-list-items">
-                        @for (feat of project.features.slice(0, 4); track feat) {
-                          <li class="highlight-item">
-                            <i class="fa-solid fa-circle-check item-icon"></i>
-                            <span class="item-text">{{ feat }}</span>
-                          </li>
-                        }
-                      </ul>
-                    </div>
-                  }
-
-                  <!-- Creator / Metadata Quick Bar -->
-                  <div class="content-author-card">
-                    <div class="author-details">
-                      <span class="author-label">DESARROLLADOR & CREADOR:</span>
-                      <span class="author-name">{{ project.role }}</span>
-                    </div>
-                    <div class="author-status-pill">
-                      <span class="status-dot"></span>
-                      <span>{{ project.status }}</span>
-                    </div>
-                  </div>
-
-                </div>
-              }
-
-              <!-- ============================================== -->
-              <!-- TAB 2: DETALLES & ARQUITECTURA / LORE          -->
-              <!-- ============================================== -->
-              @case ('lore') {
-                <div class="tab-pane-view">
-
-                  <!-- Lore / Architecture Narrative Card -->
-                  <div class="content-section-box lore-box">
-                    <div class="lore-header-badge">
-                      <i class="fa-solid fa-sitemap text-cyan-400 mr-1.5"></i>
-                      <span>{{ project.category === 'game' ? 'UNIVERSO & SISTEMAS' : 'ARQUITECTURA & FLUJO' }}</span>
-                    </div>
-                    <h2 class="lore-main-title">
-                      {{ project.category === 'game' ? 'Universo Narrativo, Sistemas & Mecánicas de Juego' : 'Arquitectura Técnica, Flujo del Sistema & Decisiones de Diseño' }}
-                    </h2>
-                    <p class="lore-text-body">{{ project.loreOrDetails }}</p>
-                  </div>
-
-                  <!-- Features Mosaic Breakdown -->
-                  @if (project.features && project.features.length > 0) {
-                    <div class="content-section-box">
-                      <h3 class="section-heading">
-                        <i class="fa-solid fa-bolt text-amber-400 mr-2"></i>
-                        <span>Desglose de Funcionalidades Implementadas ({{ project.features.length }})</span>
-                      </h3>
-                      <div class="features-mosaic-grid">
-                        @for (feat of project.features; track feat; let idx = $index) {
-                          <div class="feature-item-card">
-                            <span class="feature-idx">0{{ idx + 1 }}</span>
-                            <div class="feature-text-wrap">
-                              <p class="feature-text">{{ feat }}</p>
-                            </div>
-                          </div>
-                        }
-                      </div>
-                    </div>
-                  }
-
-                </div>
-              }
-
-              <!-- ============================================== -->
-              <!-- TAB 3: STACK TECNOLÓGICO & SPECS                -->
-              <!-- ============================================== -->
-              @case ('tech') {
-                <div class="tab-pane-view">
-
-                  <!-- Tech Stack Chips Mosaic -->
-                  <div class="content-section-box">
-                    <h3 class="section-heading">
-                      <i class="fa-solid fa-cubes text-cyan-400 mr-2"></i>
-                      <span>Stack Tecnológico & Herramientas ({{ project.technologies.length }})</span>
-                    </h3>
-                    <p class="section-hint">Herramientas y librerías utilizadas para el desarrollo:</p>
-                    <div class="tech-chips-grid">
-                      @for (tech of project.technologies; track tech) {
-                        <div class="tech-pill-item">
-                          <i class="fa-solid fa-cube text-cyan-400 mr-2"></i>
-                          <span class="tech-name">{{ tech }}</span>
-                        </div>
-                      }
-                    </div>
-                  </div>
-
-                  <!-- Specs Property Table -->
-                  <div class="content-section-box specs-table-box">
-                    <h3 class="section-heading">
-                      <i class="fa-solid fa-sliders text-amber-400 mr-2"></i>
-                      <span>Especificaciones del Proyecto</span>
-                    </h3>
-                    <div class="specs-table">
-                      <div class="spec-row">
-                        <span class="spec-key">Nombre:</span>
-                        <span class="spec-val font-semibold text-white">{{ project.title }}</span>
-                      </div>
-                      <div class="spec-row">
-                        <span class="spec-key">Categoría:</span>
-                        <span class="spec-val capitalize">{{ project.category }}</span>
-                      </div>
-                      <div class="spec-row">
-                        <span class="spec-key">Año / Edición:</span>
-                        <span class="spec-val">{{ project.year }}</span>
-                      </div>
-                      <div class="spec-row">
-                        <span class="spec-key">Estado:</span>
-                        <span class="spec-val text-emerald-400 font-semibold">{{ project.status }}</span>
-                      </div>
-                      <div class="spec-row">
-                        <span class="spec-key">Rol / Autoría:</span>
-                        <span class="spec-val">{{ project.role }}</span>
-                      </div>
-                      <div class="spec-row">
-                        <span class="spec-key">Sello de Archivo:</span>
-                        <span class="spec-val text-amber-300 font-mono font-bold">{{ project.stampText }}</span>
-                      </div>
-                      @if (project.projectUrl) {
-                        <div class="spec-row">
-                          <span class="spec-key">URL Producción:</span>
-                          <a [href]="project.projectUrl" target="_blank" rel="noopener noreferrer" class="spec-link truncate font-mono text-xs">
-                            {{ project.projectUrl }}
-                            <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                          </a>
-                        </div>
-                      }
-                      @if (project.githubUrl) {
-                        <div class="spec-row">
-                          <span class="spec-key">Repositorio:</span>
-                          <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="spec-link truncate font-mono text-xs">
-                            {{ project.githubUrl }}
-                            <i class="fa-brands fa-github ml-1"></i>
-                          </a>
-                        </div>
-                      }
-                    </div>
-                  </div>
-
-                </div>
-              }
-
-              <!-- ============================================== -->
-              <!-- TAB 4: CAPTURAS & GALERÍA                      -->
-              <!-- ============================================== -->
-              @case ('sketch') {
-                <div class="tab-pane-view">
-
-                  <!-- Active Image Showcase Stage -->
-                  <div class="gallery-active-stage">
-                    <div class="gallery-active-frame">
-                      <img [src]="selectedImage || project.image" [alt]="project.title" class="gallery-stage-img" width="800" height="450" decoding="async">
-                    </div>
-                    <div class="gallery-stage-caption">
-                      <span class="gallery-counter">
-                        <i class="fa-solid fa-image text-cyan-400 mr-1.5"></i>
-                        Foto {{ galleryImages.indexOf(selectedImage) + 1 }} de {{ galleryImages.length }}
-                      </span>
-                      <span class="gallery-prompt-hint">Haz clic en una miniatura para actualizar la portada</span>
-                    </div>
-                  </div>
-
-                  <!-- Thumbnails Switcher Strip -->
-                  @if (galleryImages.length > 1) {
-                    <div class="content-section-box">
-                      <h4 class="section-heading">
-                        <i class="fa-solid fa-photo-film text-cyan-400 mr-2"></i>
-                        <span>Todas las Capturas Disponibles:</span>
-                      </h4>
-                      <div class="gallery-thumbs-row">
-                        @for (pic of galleryImages; track pic; let i = $index) {
-                          <button 
-                            type="button" 
-                            class="gallery-thumb-btn" 
-                            [class.active]="selectedImage === pic" 
-                            (click)="selectImage(pic)"
-                            [title]="'Ver captura ' + (i + 1)">
-                            <img [src]="pic" [alt]="project.title + ' miniatura ' + (i + 1)" width="120" height="80" loading="lazy" decoding="async">
-                            <span class="thumb-index-tag">0{{ i + 1 }}</span>
-                          </button>
-                        }
-                      </div>
-                    </div>
-                  }
-
-                </div>
-              }
-
-            }
-          </div>
-
-        </div>
-      </div>
-
+    <div id="details" [hidden]="!expanded()">
+      <p>{{ item.loreOrDetails }}</p>
+      <ul class="features">
+        @for (feature of item.features; track feature) { <li>{{ feature }}</li> }
+      </ul>
+      <p><strong>{{ en ? 'My role' : 'Mi papel' }}</strong> · {{ item.role }}</p>
+      <p><strong>{{ en ? 'Status' : 'Estado' }}</strong> · {{ item.status }}</p>
     </div>
   </div>
 </div>

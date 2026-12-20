@@ -1,671 +1,275 @@
-<div class="portfolio-universe" [class.mode-game-active]="portfolioMode() === 'game'">
-  
-  <!-- ======================================================== -->
-  <!-- 0. TOP FLOATING DUAL-MODE NAV (DESARROLLO WEB | DESARROLLO JUEGOS) -->
-  <!-- ======================================================== -->
-  <header class="portfolio-top-mode-nav">
-    <div class="mode-switch-pill-container">
-      <button 
-        class="mode-switch-tab" 
-        [class.active]="portfolioMode() === 'web'"
-        (click)="setPortfolioMode('web')">
-        <i class="fa-solid fa-code text-cyan-400"></i>
-        <span>Desarrollo Web</span>
+@let en = language.english();
+<div class="portfolio" [class.game-mode]="gameMode()" id="inicio">
+  <a class="skip" href="#contenido">{{ en ? 'Skip to content' : 'Saltar al contenido' }}</a>
+  <header class="site-header" (keydown.escape)="menuOpen.set(false); menuButton.focus()">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" [attr.aria-label]="en ? 'Agustín Benítez, home' : 'Agustín Benítez, inicio'" (click)="menuOpen.set(false)">
+        <img src="favicon.webp" alt="" width="64" height="64">
+      </a>
+      <button #menuButton class="menu-button" aria-controls="navigation" [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? (en ? 'Close menu' : 'Cerrar menú') : (en ? 'Open menu' : 'Abrir menú')" (click)="menuOpen.set(!menuOpen())">
+        <svg class="icon" aria-hidden="true"><use [attr.href]="menuOpen() ? 'icons.svg#close' : 'icons.svg#menu'"/></svg>
       </button>
-
-      <button 
-        class="mode-switch-tab" 
-        [class.active]="portfolioMode() === 'game'"
-        (click)="setPortfolioMode('game')">
-        <i class="fa-solid fa-gamepad text-purple-400"></i>
-        <span>Desarrollo Juegos</span>
-      </button>
-
-      <!-- Active Indicator -->
-      <span class="mode-slider-indicator" [class.is-game]="portfolioMode() === 'game'"></span>
+      <nav id="navigation" [class.open]="menuOpen()" [attr.aria-label]="en ? 'Main' : 'Principal'" (click)="menuOpen.set(false)">
+        @if (gameMode()) {
+          <a href="#juego">{{ en ? 'The game' : 'El juego' }}</a>
+          <a href="#arch-trailer-section">{{ en ? 'Preview' : 'Avances' }}</a>
+          <a href="https://arch-game.vercel.app/wiki" target="_blank" rel="noopener">Wiki ↗</a>
+        } @else {
+          <a href="#about-intro">{{ en ? 'About me' : 'Sobre mí' }}</a>
+          <a href="#canvas-workbench">{{ en ? 'Projects' : 'Proyectos' }}</a>
+          <a href="#formacion-academica">{{ en ? 'Education' : 'Formación' }}</a>
+        }
+        <a [href]="profile.socials[2].url">{{ en ? 'Contact' : 'Contacto' }}
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#external"/></svg>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <div class="language" role="group" [attr.aria-label]="en ? 'Language' : 'Idioma'">
+          <button lang="es" aria-label="Español" [attr.aria-pressed]="!en" (click)="language.select('es')">ES</button>
+          <span aria-hidden="true">/</span>
+          <button lang="en" aria-label="English" [attr.aria-pressed]="en" (click)="language.select('en')">EN</button>
+        </div>
+        <button class="mode action" (click)="toggleMode()">
+          <svg class="icon" aria-hidden="true"><use [attr.href]="gameMode() ? 'icons.svg#code' : 'icons.svg#game'"/></svg>
+          {{ gameMode() ? (en ? 'Web mode' : 'Modo web') : (en ? 'Game mode' : 'Modo juegos') }}
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ======================================================== -->
-  <!-- TOP RIGHT ACTION: DESCARGAR CURRÍCULUM (FOLIO A4)        -->
-  <!-- ======================================================== -->
-  <aside class="top-nav-actions" aria-label="Descargar Currículum">
-    <button 
-      type="button" 
-      class="cv-download-nav-btn" 
-      (click)="openCvModal()" 
-      title="Ver y Descargar Currículum en PDF (Formato Folio A4)">
-      <i class="fa-solid fa-file-pdf"></i>
-      <span class="btn-text">Descargar Currículum</span>
-      <span class="cv-badge-folio">Folio A4</span>
-    </button>
-  </aside>
-
-  <!-- ======================================================== -->
-  <!-- CAMERA VIEWPORT SLIDER (Pan horizontally like a camera!)  -->
-  <!-- ======================================================== -->
-  <div class="camera-slider-track" [style.transform]="portfolioMode() === 'game' ? 'translateX(-50%)' : 'translateX(0%)'">
-    
-    <!-- ======================================================== -->
-    <!-- WORLD 1: DESARROLLO WEB (The Cutting Mat Blueprint World) -->
-    <!-- ======================================================== -->
-    <div class="world-panel world-web-panel">
-      <!-- Blueprint grid background for Web World -->
-      <div class="blueprint-grid-bg"></div>
-      <div class="fabric-shadow-overlay"></div>
-
-      <!-- Coordinate Ruler Marks (Top & Left Blueprint Edge) -->
-      <div class="blueprint-ruler-top">
-        <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200</span><span>1300</span><span>1400</span><span>1500</span>
-      </div>
-      <div class="blueprint-ruler-left">
-        <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span>
-      </div>
-
-      <!-- 1. HERO DESIGN CANVAS (Figma / Blueprint Style • Image 1)-->
-      <section class="hero-canvas-section">
-
-        <!-- Center Bounding Box & Title: AGUSTIN BENITEZ -->
-        <div class="selection-bounding-box">
-          
-          <span class="resize-handle handle-tl"></span>
-          <span class="resize-handle handle-tr"></span>
-          <span class="resize-handle handle-bl"></span>
-          <span class="resize-handle handle-br"></span>
-
-          <!-- Top-left tag: 2026 Edition -->
-          <div class="corner-tag tag-edition">
-            <span class="edition-badge">2026 Edition</span>
-            <div class="edition-tools">
-              <i class="fa-solid fa-face-smile"></i>
-              <i class="fa-solid fa-at"></i>
-              <i class="fa-solid fa-image"></i>
-              <span class="edition-arrow">↑</span>
+  <main id="contenido" (click)="menuOpen.set(false)">
+    @if (!gameMode()) {
+      <section class="hero" aria-labelledby="name" appParallax>
+        <div class="landscape" data-depth="0.70" aria-hidden="true">
+          <img src="assets/images/chiclana.webp" alt="" width="1050" height="700" fetchpriority="high">
+        </div>
+        <div class="scenery" data-depth="0.30" aria-hidden="true">
+          <div class="room">
+            <picture>
+              <source media="(max-width: 820px), (max-width: 1000px) and (max-height: 580px)" srcset="assets/images/studio-compact.webp">
+              <img src="assets/images/studio.webp" alt="" width="2400" height="1200" fetchpriority="high">
+            </picture>
+            <div class="record-shelf">
+              <span class="record blue"></span>
+              <span class="record pink"></span>
             </div>
+            <span class="wall-note signature"></span>
+            <span class="wall-note portrait"></span>
           </div>
-
-          <!-- Top-right tag: UI/UX & Web Dev -->
-          <div class="corner-tag tag-purple">
-            <span class="handle-box-purple"></span>
-            <span class="tag-purple-text">UI / UX • CODE</span>
-          </div>
-
-          <!-- Giant Impact Name -->
-          <div class="giant-name-container">
-            <h1 class="giant-word word-agustin">
-              <span class="letter">A</span><span class="letter">G</span><span class="letter">U</span><span class="letter">S</span><span class="letter">T</span><span class="letter">I</span><span class="letter">N</span>
+        </div>
+        <div class="lettering" data-depth="0.22">
+          <div class="title-artwork">
+            <h1 id="name" [attr.aria-label]="en ? 'Portfolio' : 'Portafolio'">
+              <span class="cutout left" [class.short]="en">@for (letter of en ? 'Port' : 'Porta'; track $index) {<span>{{ letter }}</span>}</span>
+              <span class="cutout right">@for (letter of 'folio'; track $index) {<span>{{ letter }}</span>}</span>
             </h1>
-            <h1 class="giant-word word-benitez">
-              <span class="letter">B</span><span class="letter">E</span><span class="letter">N</span><span class="letter">I</span><span class="letter">T</span><span class="letter">E</span><span class="letter">Z</span>
-            </h1>
-          </div>
-
-          <!-- "PORTFOLIO" in small (Magenta Theme) -->
-          <div class="small-portfolio-badge">
-            <span class="portfolio-chip">PORTFOLIO</span>
-            <span class="dev-role-chip">WEB DEVELOPER & INDIE GAME CREATOR</span>
-          </div>
-
-          <!-- Live Multiplayer Cursors -->
-          <div class="multiplayer-cursor cursor-orange">
-            <svg class="cursor-pointer-svg" viewBox="0 0 24 24" width="22" height="22">
-              <path d="M 3,2 L 11,21 L 14,14 L 21,11 Z" fill="#f97316" stroke="#ffffff" stroke-width="1.5" />
-            </svg>
-            <span class="cursor-name-tag">Agustín Benítez</span>
-          </div>
-
-          <div class="multiplayer-cursor cursor-cyan">
-            <svg class="cursor-pointer-svg" viewBox="0 0 24 24" width="22" height="22">
-              <path d="M 3,2 L 11,21 L 14,14 L 21,11 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
-            </svg>
-            <span class="cursor-name-tag cyan-tag">Web Dev & UI</span>
+            <span class="code-marks" aria-hidden="true"></span>
+            <span class="label author">Agustín Benítez</span>
+            <div class="profession">
+              <span class="label">{{ en ? 'Web Developer' : 'Desarrollador web' }}</span>
+              <span class="label indie" lang="en">&amp; Indie Game Dev</span>
+            </div>
           </div>
         </div>
-
-        <!-- Floating Figma Design Toolbar -->
-        <div class="figma-bottom-toolbar">
-          <button class="tool-btn" [class.active]="activeTool() === 'cursor'" (click)="setTool('cursor')" title="Select Tool">
-            <i class="fa-solid fa-arrow-pointer"></i>
-          </button>
-          <button class="tool-btn" [class.active]="activeTool() === 'frame'" (click)="setTool('frame')" title="Frame Tool">
-            <i class="fa-solid fa-hashtag"></i>
-          </button>
-          <button class="tool-btn" [class.active]="activeTool() === 'pen'" (click)="setTool('pen')" title="Pen Tool">
-            <i class="fa-solid fa-pen-nib"></i>
-          </button>
-          <button class="tool-btn" [class.active]="activeTool() === 'text'" (click)="setTool('text')" title="Text Tool">
-            <i class="fa-solid fa-font"></i>
-          </button>
-          <button class="tool-btn" [class.active]="activeTool() === 'hand'" (click)="setTool('hand')" title="Hand Tool">
-            <i class="fa-solid fa-hand"></i>
-          </button>
-          <div class="toolbar-divider"></div>
-          <button class="tool-btn code-tool" [class.active]="activeTool() === 'code'" (click)="setTool('code')" title="Dev Mode">
-            <i class="fa-solid fa-code"></i>
-            <span class="dev-pill">DEV</span>
-          </button>
+        <div class="person" data-depth="0.105">
+          <img src="assets/images/agusDibujo.webp" alt="" width="1433" height="1491" fetchpriority="high">
         </div>
-
-        <!-- Scroll Down Prompt -->
-        <button class="scroll-down-hint" (click)="scrollToSection('about-intro')">
-          <span>Conoce a Agustín • Presentación</span>
-          <i class="fa-solid fa-chevron-down animate-bounce"></i>
-        </button>
+        <div class="desktop" aria-hidden="true">
+          <app-desk />
+        </div>
+        <a href="#about-intro" class="scroll-note">
+          <span>{{ en ? 'About me' : 'Sobre mí' }}</span>
+          <svg viewBox="0 0 52 46" aria-hidden="true">
+            <path d="M22 3Q35 19 24 40M9 22Q14 31 24 41Q31 32 43 23"/>
+          </svg>
+        </a>
       </section>
 
-      <!-- 2. PRESENTATION / ABOUT ME SECTION (With Real Photo!) -->
-      <section class="presentation-section" id="about-intro">
-        <div class="presentation-artboard-card">
-          <span class="card-selection-handle handle-tl"></span>
-          <span class="card-selection-handle handle-tr"></span>
-          <span class="card-selection-handle handle-bl"></span>
-          <span class="card-selection-handle handle-br"></span>
-
-          <div class="presentation-frame-badge">
-            <span class="frame-tag-text"># FRAME 00: PRESENTACION_AGUSTIN</span>
-            <span class="frame-dim">1180 × 520</span>
-          </div>
-
-          <div class="presentation-grid">
-            <!-- Left: Photo in Polaroid Frame -->
-            <div class="presentation-photo-col">
-              <div class="photo-polaroid-frame">
-                <div class="polaroid-masking-tape"></div>
-                <div class="photo-img-wrapper">
-                  <img 
-                    src="assets/images/foto-perfil-agus.webp" width="300" height="330" decoding="async" fetchpriority="high" 
-                    alt="Agustín Benítez" 
-                    class="dev-real-photo"
-                    onerror="this.src='assets/images/agusPerfil.webp'">
-                  <span class="photo-crown-badge" title="AgusTheKing">👑</span>
-                </div>
-                <div class="polaroid-caption">
-                  <h3 class="caption-name">{{ profile.name }}</h3>
-                  <span class="caption-alias">"{{ profile.alias }}"</span>
-                </div>
-              </div>
-
-              <div class="photo-meta-tags">
-                <span class="status-available-chip">
-                  <span class="pulse-emerald-dot"></span>
-                  <span>Disponible para proyectos</span>
-                </span>
-                <span class="location-chip">
-                  <i class="fa-solid fa-location-dot text-rose-500"></i>
-                  <span>{{ profile.location }}</span>
-                </span>
-              </div>
-            </div>
-
-            <!-- Right: Bio, Highlights, Actions -->
-            <div class="presentation-content-col">
-              <div class="intro-greeting-badge">
-                <span class="sparkle-icon">✦</span>
-                <span>DESARROLLADOR & CREADOR INDIE</span>
-              </div>
-
-              <h2 class="intro-title">
-                ¡Hola! Soy <span class="highlight-name">Agustín Benítez</span>
-              </h2>
-              <p class="intro-subtitle">
-                {{ profile.title }} • {{ profile.subtitle }}
-              </p>
-
-              <p class="intro-paragraph">
-                Soy desarrollador web enfocado en construir aplicaciones modernas, eficientes y robustas de extremo a extremo, combinando código limpio, escalabilidad y una identidad visual cuidada con <strong>Angular</strong>, <strong>Tailwind CSS</strong>, <strong>Java</strong>, <strong>Spring Boot</strong> y <strong>JavaScript</strong>.
-              </p>
-
-              <p class="intro-paragraph">
-                Paralelamente, estoy desarrollando mi propio videojuego indie: <strong>Proyecto Arch: Origins of a King</strong>, un <strong>roguelite survivor de acción 3D</strong> con cámara isométrica, intensas oleadas de enemigos, árbol de talentos, progresión profunda y magia artúrica.
-              </p>
-
-              <!-- Highlights & Credentials Counters -->
-              <div class="intro-stats-row">
-                <div class="stat-box">
-                  <span class="stat-number">+3</span>
-                  <span class="stat-label">Años creando proyectos</span>
-                </div>
-                <div class="stat-box">
-                  <span class="stat-number">DAW</span>
-                  <span class="stat-label">Téc. Sup. Aplicaciones Web</span>
-                </div>
-                <div class="stat-box">
-                  <span class="stat-number">SMR</span>
-                  <span class="stat-label">Téc. Sistemas & Redes</span>
-                </div>
-                <div class="stat-box stat-highlight">
-                  <span class="stat-number">3D</span>
-                  <span class="stat-label">Game Dev & Assets</span>
-                </div>
-              </div>
-
-              <!-- Stack Tags -->
-              <div class="intro-skills-row">
-                <span class="skills-prefix">Stack:</span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-angularjs-plain colored"></i>
-                  <span>Angular</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-spring-original colored"></i>
-                  <span>Spring Boot</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-java-plain colored"></i>
-                  <span>Java</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-javascript-plain colored"></i>
-                  <span>JavaScript</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-typescript-plain colored"></i>
-                  <span>TypeScript</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-tailwindcss-original colored"></i>
-                  <span>Tailwind CSS</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-html5-plain colored"></i>
-                  <span>HTML5 & CSS3</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-nodejs-plain colored"></i>
-                  <span>Node.js</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="devicon-git-plain colored"></i>
-                  <span>Git</span>
-                </span>
-                <span class="intro-skill-pill">
-                  <i class="fa-solid fa-cube text-purple-400"></i>
-                  <span>Motores 3D</span>
-                </span>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="intro-cta-row">
-                <button class="cta-scroll-projects-btn" (click)="scrollToSection('canvas-workbench')">
-                  <i class="fa-solid fa-laptop-code"></i>
-                  <span>Ver Mis Proyectos Web</span>
-                  <i class="fa-solid fa-arrow-down ml-1 animate-bounce"></i>
-                </button>
-
-                <button class="intro-social-btn" (click)="setPortfolioMode('game')">
-                  <i class="fa-solid fa-gamepad text-fuchsia-400"></i>
-                  <span>Ir a Modo Juegos 3D</span>
-                </button>
-
-                <button class="intro-social-btn intro-cv-btn" (click)="openCvModal()" title="Ver y Descargar Currículum en PDF">
-                  <i class="fa-solid fa-file-pdf text-red-400"></i>
-                  <span>Descargar CV</span>
-                </button>
-
-                <button class="intro-social-btn" (click)="scrollToSection('formacion-academica')">
-                  <i class="fa-solid fa-graduation-cap text-pink-400"></i>
-                  <span>Formación</span>
-                </button>
-
-                <a [href]="profile.socials[0].url" target="_blank" rel="noopener noreferrer" class="intro-social-btn" title="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                  <span>GitHub</span>
-                </a>
-
-                <a [href]="profile.socials[1].url" target="_blank" rel="noopener noreferrer" class="intro-social-btn" title="LinkedIn">
-                  <i class="fa-brands fa-linkedin"></i>
-                  <span>LinkedIn</span>
-                </a>
-
-                <a [href]="profile.socials[2].url" class="intro-social-btn" title="Contacto Directo">
-                  <i class="fa-solid fa-envelope"></i>
-                  <span>Contacto</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. FORMACIÓN ACADÉMICA (Exact Cards with Institute Photos) -->
-      <section class="education-section" id="formacion-academica">
-        <div class="education-artboard-card">
-          <span class="card-selection-handle handle-tl"></span>
-          <span class="card-selection-handle handle-tr"></span>
-          <span class="card-selection-handle handle-bl"></span>
-          <span class="card-selection-handle handle-br"></span>
-
-          <div class="education-frame-badge">
-            <span class="frame-tag-text"># FRAME 01: FORMACION_ACADEMICA</span>
-            <span class="frame-dim">1240 × 520</span>
-          </div>
-
-          <div class="education-header-block">
-            <span class="edu-badge-tag">✦ TRAYECTORIA ACADÉMICA</span>
-            <h2 class="education-main-heading">Formación Académica</h2>
-            <p class="education-sub-heading">Titulaciones oficiales cursadas en centros educativos públicos de Andalucía</p>
-          </div>
-
-          <div class="education-cards-grid">
-            @for (item of educationList; track item.id) {
-              <article class="academic-card">
-                <div class="academic-card-img-wrapper">
-                  <img [src]="item.image" [alt]="item.title" class="academic-banner-img" width="400" height="200" loading="lazy" decoding="async">
-                  <div class="academic-img-gradient"></div>
-                  <span class="academic-status-pill">{{ item.periodOrStatus }}</span>
-                </div>
-
-                <div class="academic-card-body">
-                  <span class="academic-degree-badge">{{ item.badge }}</span>
-                  <h3 class="academic-card-title">{{ item.title }}</h3>
-                  <p class="academic-card-center">{{ item.center }}</p>
-
-                  <div class="academic-action-row">
-                    <a [href]="item.centerUrl" target="_blank" rel="noopener noreferrer" class="web-centro-gradient-btn">
-                      <span>Web del Centro</span>
-                      <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            }
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. ASYMMETRICAL WORKBENCH SECTION (Web Projects on Blue Grid) -->
-      <section class="asymmetric-workbench" id="canvas-workbench">
-        <div class="workbench-floating-nav">
-          <div class="nav-left-pill">
-            <span class="status-pulse-dot"></span>
-            <span class="font-mono text-xs text-sky-200">CANVAS: DESK_01 / AGUSTIN_PROYECTOS</span>
-            <span class="zoom-chip">100%</span>
-          </div>
-
-          <div class="workbench-tabs">
-            <button class="wb-tab-btn" [class.active]="activeTab() === 'all'" (click)="setTab('all')">
-              <i class="fa-solid fa-shapes"></i>
-              <span>Todos</span>
-            </button>
-            <button class="wb-tab-btn" [class.active]="activeTab() === 'web'" (click)="setTab('web')">
-              <i class="fa-solid fa-globe text-cyan-400"></i>
-              <span>Web & Apps</span>
-            </button>
-            <button class="wb-tab-btn" [class.active]="activeTab() === 'tools'" (click)="setTab('tools')">
-              <i class="fa-solid fa-puzzle-piece text-emerald-400"></i>
-              <span>Herramientas & Extensiones</span>
-            </button>
-            <button class="wb-tab-btn" (click)="scrollToSection('formacion-academica')">
-              <i class="fa-solid fa-graduation-cap text-amber-400"></i>
-              <span>Formación</span>
-            </button>
-            <button class="wb-tab-btn" (click)="scrollToSection('about-intro')">
-              <i class="fa-solid fa-user text-sky-400"></i>
-              <span>Sobre Mí</span>
-            </button>
-          </div>
-
-          <div class="nav-right-actions">
-            <a [href]="profile.socials[0].url" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a [href]="profile.socials[1].url" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn">
-              <i class="fa-brands fa-linkedin"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="workbench-stage-full">
-          <div class="workbench-catalog-header">
-            <div class="catalog-header-left">
-              <span class="heading-comment">// PROYECTOS WEB & HERRAMIENTAS INTERACTIVAS</span>
-              <span class="heading-count">{{ webProjects().length }} Trabajos Web</span>
-            </div>
-            <div class="catalog-header-right">
-              <span class="canvas-grid-spec font-mono text-xs text-sky-300">
-                <i class="fa-solid fa-layer-group mr-1"></i> DESARROLLO WEB & FRONTEND
-              </span>
-            </div>
-          </div>
-
-          <div class="web-projects-catalog-grid">
-            @for (proj of webProjects(); track proj.id; let i = $index) {
-              <article 
-                class="asymmetric-project-card" 
-                [class.card-tilt-left]="i % 2 === 0"
-                [class.card-tilt-right]="i % 2 !== 0"
-                (click)="openProject(proj)">
-                
-                <div class="card-corner-pins">
-                  <span class="pin pin-tl"></span>
-                  <span class="pin pin-tr"></span>
-                  <span class="pin pin-bl"></span>
-                  <span class="pin pin-br"></span>
-                </div>
-
-                <div class="asym-card-meta">
-                  <span class="asym-badge" [style.backgroundColor]="proj.color.bgBadge" [style.color]="proj.color.textBadge">
-                    {{ proj.badge }}
-                  </span>
-                  <span class="asym-year">{{ proj.year }}</span>
-                </div>
-
-                <!-- Real Project Thumbnail Image (From public/assets/images/projects/) -->
-                <div class="asym-thumbnail-img-box">
-                  <img [src]="proj.image" [alt]="proj.title" class="asym-project-thumb-img" width="360" height="180" loading="lazy" decoding="async">
-                  <div class="thumb-hover-overlay">
-                    <span class="thumb-view-badge">
-                      <i class="fa-solid fa-expand mr-1"></i> Ver Detalles
-                    </span>
-                  </div>
-                </div>
-
-                <h4 class="asym-card-title">{{ proj.title }}</h4>
-                <p class="asym-card-tagline">{{ proj.tagline }}</p>
-
-                <div class="asym-tech-chips">
-                  @for (t of proj.technologies.slice(0, 3); track t) {
-                    <span class="tech-pill">{{ t }}</span>
-                  }
-                </div>
-
-                <div class="asym-card-footer">
-                  <span class="view-dossier-link">
-                    <span>Ver Detalles</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </span>
-                  <span class="stamp-chip">{{ proj.stampText }}</span>
-                </div>
-              </article>
-            }
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ======================================================== -->
-    <!-- WORLD 2: DESARROLLO JUEGOS (Dark Studio • Image 3 Title + Portada) -->
-    <!-- ======================================================== -->
-    <div class="world-panel world-game-panel">
-      <!-- Dark Studio Grid & Atmosphere -->
-      <div class="game-studio-grid-bg"></div>
-      <div class="game-ambient-spotlight"></div>
-
-      <section class="game-studio-hero-section">
-        <!-- Floating Game Studio Top Header -->
-        <div class="game-studio-top-badge">
-          <span class="pulse-emerald-dot"></span>
-          <span class="game-badge-text">INDIE GAME STUDIO • AGUSTÍN BENÍTEZ</span>
-          <span class="game-engine-chip">ROGUELITE SURVIVOR 3D</span>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- TITLE: AGUS THE KING PRODUCTIONS (Pixel Art Logo)        -->
-        <!-- Uses ArchFont.ttf and atkCrownExact.png (Image 1 Style)  -->
-        <!-- ======================================================== -->
-        <div class="atk-branding-logo-box">
-          <div class="atk-logo-lockup">
-            <!-- TOP ROW: [AGUS & THE] + [KING & CROWN] -->
-            <div class="atk-lockup-top">
-              <!-- Left Stack: AGUS on top of THE -->
-              <div class="atk-sub-column">
-                <span class="atk-word-agus">AGUS</span>
-                <span class="atk-word-the">THE</span>
-              </div>
-
-              <!-- Right Stack: Giant KING with Crown over G -->
-              <div class="atk-king-column">
-                <img 
-                  src="assets/images/atkLogo.png" width="48" height="48" loading="lazy" decoding="async" 
-                  alt="Corona ATK" 
-                  class="atk-floating-crown-img">
-                <span class="atk-word-king">KING</span>
-              </div>
-            </div>
-
-            <!-- BOTTOM ROW: PRODUCTIONS Centered -->
-            <div class="atk-lockup-bottom">
-              <span class="atk-word-productions">PRODUCTIONS</span>
-            </div>
-          </div>
-
-          <div class="atk-author-pill">
-            <span class="author-name">AGUSTÍN BENÍTEZ</span>
-            <span class="author-sep">•</span>
-            <span class="author-role">GAME DIRECTOR & LEAD DEVELOPER</span>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- OFFICIAL ARCH SHOWCASE (Matching arch-game.vercel.app)   -->
-        <!-- ======================================================== -->
-        <div class="arch-official-showcase">
-          <div
-            class="arch-intro-sword-bg"
-            style="background-image: url('assets/images/arch/backgroundLoad.png')"></div>
-
-          <div class="arch-intro-center-logo">
-            <img src="assets/images/arch/titleMenu.png" alt="Arch: Origins of a King" />
-          </div>
-
-          <div class="arch-official-grid">
-            <div class="arch-hero-art-col">
-              <img
-                [src]="activeArchArtwork()"
-                alt="Arch: Origins of a King"
-                class="arch-hero-art-img" />
-            </div>
-
-            <div class="arch-hero-info-col">
-              <img
-                src="assets/images/arch/titleMenu.png"
-                alt="Arch: Origins of a King"
-                class="arch-official-logo" />
-
-              <p class="arch-official-desc">
-                Supervivencia roguelite y acción 3D con cámara isométrica. Desbloquea personajes, evoluciona sus habilidades, equipa más de 100 amuletos y juega en solitario o cooperativo P2P por Steamworks.
-              </p>
-
-              <div class="arch-official-actions">
-                <a
-                  href="https://arch-game.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="arch-btn-lilac">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>WEB OFICIAL &amp; WIKI</span>
-                </a>
-
-                <a
-                  href="https://arch-game.vercel.app/wiki"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="arch-btn-dark">
-                  <i class="fa-solid fa-book"></i>
-                  <span>WIKI</span>
-                </a>
-
-                <a
-                  href="https://arch-game.vercel.app/api-docs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="arch-btn-dark">
-                  <i class="fa-solid fa-code"></i>
-                  <span>API PÚBLICA</span>
-                </a>
-
-                <button class="arch-btn-dark" (click)="scrollToTrailer()">
-                  <i class="fa-solid fa-play"></i>
-                  <span>VER AVANCES</span>
-                </button>
-              </div>
-
-              <p class="arch-official-tagline">
-                ROGUELITE SURVIVOR &amp; ACCIÓN 3D ISOMÉTRICO
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- AVANCES EN VÍDEO (YouTube)                               -->
-        <!-- ======================================================== -->
-        <div id="arch-trailer-section" class="arch-trailer-showcase-container">
-          <div class="trailer-header-bar">
-            <div class="trailer-title-group">
-              <span class="trailer-pulse-dot"></span>
-              <h3 class="trailer-section-heading">AVANCES OFICIALES DE GAMEPLAY</h3>
-            </div>
-            <span class="trailer-badge">YOUTUBE 4K • STEAM 202?</span>
-          </div>
-
-          <div class="trailer-video-frame-wrapper">
-            @if (portfolioMode() === 'game') {
-              <iframe 
-                loading="lazy"
-                src="https://www.youtube.com/embed/3jb6Oxrzqnc?si=oRfi3E447srb7UZ0" 
-                title="Arch: Origins of a king - Avances de Gameplay" 
-                class="trailer-iframe"
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen>
-              </iframe>
+      <section id="about-intro" class="about">
+        <div class="wrap block about-inner">
+          <figure><img src="assets/images/agusPerfil.webp" alt="Agustín Benítez" width="360" height="360" loading="lazy" decoding="async"></figure>
+          <div class="intro">
+            <span class="available"><span></span>{{ en ? 'Available for projects' : 'Disponible para proyectos' }}</span>
+            <h2>{{ en ? 'About me' : 'Sobre mí' }}</h2>
+            @if (en) {
+              <p>I’m <strong>Agustín Benítez</strong>, a web developer from Chiclana de la Frontera, Spain. I work with Angular and TypeScript in the browser and Java and Spring Boot on the server.</p>
+              <p>I love fine-tuning visual details, from the way a button responds to how a character moves. I’m also the creator and solo developer of <button class="inline" (click)="toggleMode()">Arch: Origins of a King</button>, my indie game.</p>
             } @else {
-              <div class="trailer-lazy-placeholder">
-                <i class="fa-solid fa-play text-purple-400"></i>
-                <span>Carga del Tráiler en Modo Videojuegos</span>
-              </div>
+              <p>Soy <strong>Agustín Benítez</strong>, desarrollador web de Chiclana de la Frontera. Trabajo con Angular y TypeScript en el navegador, y con Java y Spring Boot en el servidor.</p>
+              <p>Me gusta cuidar los detalles visuales de lo que programo, desde cómo responde un botón hasta cómo se mueve un personaje. También soy el creador de <button class="inline" (click)="toggleMode()">Arch: Origins of a King</button>, un videojuego indie que desarrollo en solitario.</p>
+            }
+            <div class="actions">
+              <a class="action primary" href="#canvas-workbench">{{ en ? 'View projects' : 'Ver proyectos' }}
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg>
+              </a>
+              <button class="action" aria-haspopup="dialog" (click)="openDetail('cv')">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#file"/></svg>{{ en ? 'View CV' : 'Ver CV' }}
+              </button>
+            </div>
+            <div class="socials">
+              @for (item of profile.socials; track item.name) {
+                <a [href]="item.url" [attr.target]="item.name === 'email' ? null : '_blank'" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use [attr.href]="'icons.svg#' + item.name"/></svg>
+                  {{ item.name === 'email' ? (en ? 'Contact' : 'Contacto') : item.label }}
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block" id="canvas-workbench" aria-labelledby="projects-title">
+        <div class="section-bar">
+          <h2 id="projects-title">{{ en ? 'Projects' : 'Proyectos' }}<span class="count" aria-live="polite">({{ visibleProjects().length }})</span></h2>
+          <div class="filters" role="group" [attr.aria-label]="en ? 'Filter projects' : 'Filtrar proyectos'">
+            @for (option of filters; track option.id) {
+              <button [attr.aria-pressed]="filter() === option.id" (click)="filter.set(option.id)">{{ en ? option.en : option.label }}</button>
             }
           </div>
         </div>
-
-        <!-- Back to Web Mode Navigation Footer -->
-        <div class="switch-to-web-footer">
-          <button class="back-to-web-btn" (click)="setPortfolioMode('web')">
-            <i class="fa-solid fa-arrow-left"></i>
-            <span>Volver a Desarrollo Web & Portfolio</span>
-          </button>
+        <div class="cards">
+          @for (project of visibleProjects(); track project.id) {
+            <article class="project">
+              <div class="preview">
+                <img [src]="project.thumbnail ?? project.image" alt="" width="736" height="384" loading="lazy" decoding="async">
+              </div>
+              <div class="card-content">
+                <h3><button (click)="openDetail(project)" aria-haspopup="dialog">
+                  {{ project.title }}<svg class="icon" aria-hidden="true"><use href="icons.svg#external"/></svg>
+                </button></h3>
+                <p>{{ project.tagline }}</p>
+                <ul class="tags">
+                  @for (tech of project.technologies; track tech; let i = $index) {
+                    @if (i < 3) { <li>{{ tech }}</li> }
+                  }
+                </ul>
+              </div>
+            </article>
+          }
         </div>
       </section>
+
+      <section class="wrap block" id="formacion-academica" aria-labelledby="education-title">
+        <h2 id="education-title">{{ en ? 'Education' : 'Formación' }}</h2>
+        <div class="cards">
+          @for (item of education(); track item.id) {
+            <article class="study">
+              <img [src]="item.image" alt="" width="400" height="180" loading="lazy" decoding="async">
+              <div class="card-content">
+                <small>{{ item.title }} · {{ item.periodOrStatus }}</small>
+                <h3>{{ item.degreeType }}</h3>
+                <a [href]="item.centerUrl" target="_blank" rel="noopener">{{ item.center }} ↗</a>
+              </div>
+            </article>
+          }
+        </div>
+        <section class="internships" aria-labelledby="internships-title">
+          <h2 id="internships-title">{{ en ? 'Internships' : 'Prácticas profesionales' }}</h2>
+          @for (job of experience(); track job.id) {
+            <article>
+              <div>
+                <small>{{ job.period }} · {{ job.workplaceType }}</small>
+                <h3>{{ job.role }}</h3>
+                <a [href]="job.companyUrl" target="_blank" rel="noopener">{{ job.company }} ↗</a>
+              </div>
+              <div>
+                <p>{{ job.description }}</p>
+                <ul class="tags">
+                  @for (skill of job.skills; track skill) { <li>{{ skill }}</li> }
+                </ul>
+              </div>
+            </article>
+          }
+        </section>
+      </section>
+    } @else {
+      <section id="arch" class="hero game-cover" aria-labelledby="game-title" appParallax>
+        <div class="camp" data-depth="0.58">
+          <img src="assets/images/arch/creditsBackground9.webp" alt="" width="1920" height="1080" fetchpriority="high">
+        </div>
+        <div class="game-lettering" data-depth="0.23">
+          <h1 id="game-title" [attr.aria-label]="game().title">
+            <span class="arch-name"><span>Ar</span><span>ch</span></span>&ngsp;
+            <span class="arch-subtitle"><span>Origins</span>&ngsp;<span>of a King</span></span>
+          </h1>
+        </div>
+        <div class="morgana" data-depth="0.09">
+          <img src="assets/images/arch/morgana.webp" alt="Morgana" width="702" height="942" fetchpriority="high">
+        </div>
+        <div class="magic" aria-hidden="true">
+          <img class="crystal" src="assets/images/arch/cristalMagic.webp" alt="">
+          <img class="crystal" src="assets/images/arch/cristalMagic.webp" alt="">
+          <img class="crystal" src="assets/images/arch/cristalMagic.webp" alt="">
+          <span class="sparks"></span>
+        </div>
+        <a class="explore-game" href="#juego">
+          {{ en ? 'The game' : 'El juego' }}
+          <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">
+            <path fill="currentColor" d="M1 0h4v4h4v4h8V4h4V0h4v6h-4v4h-4v4H9v-4H5V6H1Z"/>
+          </svg>
+        </a>
+      </section>
+      <section id="juego" class="wrap block game-hero">
+        <div>
+          <p class="studio"><img src="favicon.webp" width="36" height="36" alt=""> Agus The King Productions</p>
+          <h2><img class="title-art" src="assets/images/arch/titleMenu.webp" [alt]="game().title"></h2>
+          <p>{{ en ? 'Fight waves of enemies as Arturo and Morgana. Combine weapons, magic and amulets in this isometric 3D roguelite, solo or in co-op.' : 'Sobrevive a oleadas de enemigos con Arturo y Morgana. Combina armas, magia y amuletos en este roguelite isométrico en 3D para jugar en solitario o en cooperativo.' }}</p>
+          <div class="actions">
+            <a class="action primary" [href]="game().projectUrl" target="_blank" rel="noopener">{{ en ? 'Official site' : 'Web oficial' }} ↗</a>
+            <a class="action" href="#arch-trailer-section">{{ en ? 'Watch preview' : 'Ver avances' }} ↓</a>
+          </div>
+          <div class="socials">
+            <button aria-haspopup="dialog" (click)="openDetail(game())">{{ en ? 'Game details' : 'Ficha del juego' }}</button>
+            <a href="https://arch-game.vercel.app/wiki" target="_blank" rel="noopener">Wiki ↗</a>
+            <a href="https://arch-game.vercel.app/api-docs" target="_blank" rel="noopener">{{ en ? 'Public API' : 'API pública' }} ↗</a>
+          </div>
+        </div>
+        <div class="artwork">
+          <img [src]="illustrations[artwork()]" width="960" height="540" [alt]="(en ? 'Arch artwork ' : 'Arte de Arch, ilustración ') + (artwork() + 1)">
+          <div role="group" [attr.aria-label]="en ? 'Arch artwork' : 'Ilustraciones de Arch'">
+            @for (art of illustrations; track art; let i = $index) {
+              <button [attr.aria-label]="(en ? 'Show artwork ' : 'Ver ilustración ') + (i + 1)" [attr.aria-pressed]="i === artwork()" (click)="artwork.set(i)"></button>
+            }
+          </div>
+        </div>
+      </section>
+      <section id="arch-trailer-section" class="wrap block">
+        <h2>{{ en ? 'Game preview' : 'Avances del juego' }}</h2>
+        @if (playVideo()) {
+          <iframe src="https://www.youtube-nocookie.com/embed/3jb6Oxrzqnc?autoplay=1" [title]="en ? 'Arch: Origins of a King preview' : 'Avances de Arch: Origins of a King'"
+            allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        } @else {
+          <button class="poster" (click)="playVideo.set(true)">
+            <img src="assets/images/arch/3jb6Oxrzqnc.webp" alt="" width="1280" height="720" loading="lazy">
+            <span class="action primary">▶ {{ en ? 'Watch on YouTube' : 'Reproducir en YouTube' }}</span>
+          </button>
+        }
+      </section>
+    }
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Agustín Benítez</span>
+      <a href="#inicio">{{ en ? 'Back to top' : 'Volver arriba' }} ↑</a>
     </div>
-
-  </div>
-
-  <!-- ======================================================== -->
-  <!-- PROJECT DETAIL SHOWCASE MODAL (Beloved Image 4 Layout)    -->
-  <!-- ======================================================== -->
-  <!-- ======================================================== -->
-  <!-- CURRICULUM VITAE FOLIO MODAL (Formato Folio A4 Oficial)  -->
-  <!-- ======================================================== -->
-  @if (isCvModalOpen()) {
-    <app-cv-modal (close)="closeCvModal()"></app-cv-modal>
-  }
-
-  @if (selectedProject(); as activeProj) {
-    <app-project-modal 
-      [project]="activeProj" 
-      (close)="closeProject()">
-    </app-project-modal>
-  }
+  </footer>
 </div>
+
+<dialog #modal [class.cv]="detail() === 'cv'" [attr.aria-label]="detail() === 'cv' ? (en ? 'CV' : 'Currículum') : (en ? 'Project details' : 'Ficha de proyecto')"
+  (close)="detail.set(null)" (click)="($event.target === modal) && modal.close()">
+  @if (detail(); as selected) {
+    @if (selected === 'cv') {
+      @defer (on immediate) {
+        <app-cv-modal (close)="modal.close()" />
+      } @placeholder { <p class="loading">{{ en ? 'Loading CV…' : 'Cargando currículum…' }}</p> }
+      @error { <p class="loading">{{ en ? 'Could not load the CV.' : 'No se pudo cargar el CV.' }} <button (click)="modal.close()">{{ en ? 'Close' : 'Cerrar' }}</button></p> }
+    } @else {
+      @defer (on immediate) {
+        <app-project-modal [project]="selected" (close)="modal.close()" />
+      } @placeholder { <p class="loading">{{ en ? 'Loading project…' : 'Cargando proyecto…' }}</p> }
+      @error { <p class="loading">{{ en ? 'Could not load project details.' : 'No se pudo cargar la ficha.' }} <button (click)="modal.close()">{{ en ? 'Close' : 'Cerrar' }}</button></p> }
+    }
+  }
+</dialog>

@@ -4,9 +4,6 @@ export interface Project {
   subtitle: string;
   year: string;
   category: 'game' | 'web' | 'extension' | 'tool';
-  featured?: boolean;
-  badge: string;
-  stampText: string;
   tagline: string;
   description: string;
   loreOrDetails: string;
@@ -17,16 +14,9 @@ export interface Project {
   projectUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
-  image?: string;
+  image: string;
+  thumbnail?: string;
   gallery?: string[];
-  sketchType?: string;
-  color: {
-    accent: string;
-    bgBadge: string;
-    textBadge: string;
-    border: string;
-  };
-  rotationDeg: number;
 }
 
 export interface SkillCategory {

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="game" viewBox="0 0 24 24">
+    <path d="M8 5h8q4 0 5 5l1 6c.6 4-2.8 5-5 2l-2-2H9l-2 2c-2.2 3-5.6 2-5-2l1-6q1-5 5-5Z"/>
+    <path d="M6 10.5h4M8 8.5v4M15 11.5h.2M18 9.5h.2"/>
+  </symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 22v-3c-4 1-4-2-6-3m12 6v-4a3 3 0 0 0-1-2.5c3-.3 6-1.6 6-6A5 5 0 0 0 18.5 6c.4-1.5.2-2.6-.2-3.5-1.5-.2-3.2.7-4.1 1.3a11 11 0 0 0-4.4 0c-.9-.6-2.6-1.5-4.1-1.3A6 6 0 0 0 5.5 6 5 5 0 0 0 4 9.5c0 4.4 3 5.7 6 6A3 3 0 0 0 9 18v1"/></symbol>
+</svg>

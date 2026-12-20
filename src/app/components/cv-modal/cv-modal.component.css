@@ -21,6 +21,7 @@
 }
 
 .cv-modal-dialog {
+  min-width: 0;
   position: relative;
   width: 100%;
   max-width: 900px;
@@ -46,6 +47,9 @@
    TOP MODAL TOOLBAR (NO PRINT)
    =================================================== */
 .cv-modal-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   background: rgba(15, 23, 42, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
@@ -74,11 +78,6 @@
   color: #f1f5f9;
 }
 
-.cv-doc-badge i {
-  color: #ef4444;
-  font-size: 1.15rem;
-}
-
 .cv-folio-tag {
   background: rgba(56, 189, 248, 0.2);
   border: 1px solid rgba(56, 189, 248, 0.4);
@@ -101,7 +100,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 9px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -122,18 +121,6 @@
   box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
 }
 
-.cv-btn-secondary {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.cv-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  transform: translateY(-1.5px);
-}
-
 .cv-btn:disabled {
   opacity: 0.65;
   cursor: not-allowed;
@@ -149,24 +136,6 @@
   background: rgba(239, 68, 68, 0.2);
   color: #fca5a5;
   border-color: rgba(239, 68, 68, 0.4);
-}
-
-.cv-toolbar-tip {
-  background: rgba(14, 116, 144, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 10px;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.78rem;
-  color: #bae6fd;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cv-toolbar-tip i {
-  color: #38bdf8;
-  font-size: 0.9rem;
-  flex-shrink: 0;
 }
 
 /* ===================================================
@@ -859,7 +828,7 @@
 /* ===================================================
    RESPONSIVE DESIGN (PREVIEW SCREEN)
    =================================================== */
-@media (max-width: 860px) {
+@media screen and (max-width: 860px) {
   .cv-modal-backdrop {
     padding: 0.5rem;
   }
@@ -870,12 +839,51 @@
     padding: 0.65rem 0.85rem;
   }
 
+  .cv-toolbar-left { display: none; }
   .cv-toolbar-actions {
-    justify-content: flex-end;
+    justify-content: space-between;
   }
 
-  .cv-preview-scroll-container {
-    justify-content: flex-start;
-    padding: 0.5rem;
+  /* Solo el visor se adapta al móvil. La copia para PDF mantiene las medidas A4. */
+  .cv-preview-scroll-container { display: block; padding: 0; overflow: visible; }
+  .cv-preview-scroll-container :is(.cv-folio-page, .folio-top-banner, .folio-body-split,
+    .banner-left-corner, .banner-right-info, .folio-left-sidebar, .folio-right-main) {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: none;
   }
+  .cv-preview-scroll-container :is(.folio-top-banner, .folio-body-split) { flex-direction: column; }
+  .cv-preview-scroll-container .banner-avatar-wrap { width: 115px; height: 115px; }
+  .cv-preview-scroll-container .banner-left-corner { border: 0; padding: 22px 0 0; }
+  .cv-preview-scroll-container .banner-right-info { text-align: center; background: #edf4fa; padding: 18px; }
+  .cv-preview-scroll-container :is(.banner-candidate-role,.banner-candidate-summary,.contact-pill-item,
+    .edu-role,.edu-spec,.edu-school,.lang-name,.aptitudes-list li,.profile-text,.exp-company-line,
+    .exp-loc,.exp-bullets li,.proj-card-name,.cat-label,.contact-text) {
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cv-preview-scroll-container :is(.banner-candidate-role,.banner-candidate-summary) { text-align: center; margin-top: 8px; }
+  .cv-preview-scroll-container :is(.sidebar-heading,.main-heading,.exp-job-title) { font-size: 16px; line-height: 1.35; }
+  .cv-preview-scroll-container :is(.sidebar-block,.main-block,.exp-card) { margin-block: 10px; }
+  .cv-preview-scroll-container :is(.edu-item,.contact-pill-item,.skill-category-group) { margin-bottom: 12px; }
+  .cv-preview-scroll-container :is(.lang-badge,.tech-pill,.exp-chip,.exp-period,.proj-card-tech) {
+    height: auto;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .cv-preview-scroll-container .exp-header-row { flex-direction: column; gap: 6px; }
+  .cv-preview-scroll-container .exp-time-badge { margin: 0; text-align: left; }
+  .cv-preview-scroll-container .folio-right-main { padding: 16px; }
+  .cv-preview-scroll-container .projects-grid-2x2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cv-preview-scroll-container .proj-card-top { flex-wrap: wrap; gap: 6px; padding: 6px 0; }
+  .cv-preview-scroll-container .proj-card-img-wrap { height: auto; aspect-ratio: 2; }
+  .cv-preview-scroll-container .proj-card-url { font-size: 11px; overflow-wrap: anywhere; max-width: 100%; }
+  .cv-preview-scroll-container .folio-bottom-line { flex-direction: column; font-size: 10px; }
 }

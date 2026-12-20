@@ -1,6 +1,5 @@
-import { Component, EventEmitter, Output, HostListener, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { DEVELOPER_PROFILE, EDUCATION_DATA, EXPERIENCE_DATA, LANGUAGES_DATA, PROJECTS_DATA, SKILL_CATEGORIES } from '../../data/portfolio.data';
-import { SoundService } from '../../services/sound.service';
+import { LanguageService } from '../../language.service';
+import { computed, inject, Component, EventEmitter, Output, signal, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-cv-modal',
@@ -10,43 +9,30 @@ import { SoundService } from '../../services/sound.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CvModalComponent {
+  readonly language = inject(LanguageService);
   @Output() close = new EventEmitter<void>();
 
-  public sound = inject(SoundService);
-
-  readonly profile = DEVELOPER_PROFILE;
-  readonly experiences = EXPERIENCE_DATA;
-  readonly education = EDUCATION_DATA;
-  readonly languages = LANGUAGES_DATA;
-  readonly skillCategories = SKILL_CATEGORIES;
-  readonly featuredProjects = PROJECTS_DATA.slice(0, 4);
-
+  readonly filename = computed(() => this.language.english() ? 'CV_Agustin_Benitez_Lopez_EN.pdf' : 'CV_Agustin_Benitez_Lopez.pdf');
   readonly isDownloading = signal<boolean>(false);
 
-  @HostListener('window:keydown.escape')
-  handleEscape(): void {
-    this.closeModal();
-  }
-
-  /**
-   * Direct PDF download to user's device (guaranteed 1 single page, perfectly aligned, no truncation!).
-   */
   async downloadPdf(): Promise<void> {
     if (this.isDownloading()) return;
 
-    this.sound.playPaperFlip();
     const element = document.getElementById('cv-printable-folio');
     if (!element) return;
 
     this.isDownloading.set(true);
 
     try {
-      const html2pdfModule = await import('html2pdf.js');
+      const [html2pdfModule] = await Promise.all([
+        import('html2pdf.js'),
+        ...Array.from(element.querySelectorAll('img'), img => img.decode())
+      ]);
       const html2pdf = (html2pdfModule as any).default || html2pdfModule;
 
       const opt = {
         margin: 0,
-        filename: 'CV_Agustin_Benitez_Lopez.pdf',
+        filename: this.filename(),
         image: { type: 'jpeg' as const, quality: 0.98 },
         html2canvas: {
           scale: 2,
@@ -63,13 +49,19 @@ export class CvModalComponent {
                 '.tech-pill, .exp-chip, .banner-chip-code, .lang-badge, .proj-card-tech, .exp-period'
               );
               tags.forEach(el => {
-                const text = el.textContent?.trim() || '';
-                el.innerHTML = `<span style="position: relative; top: -6px; display: inline-block;">${text}</span>`;
+                const span = clonedDoc.createElement('span');
+                span.style.cssText = 'position:relative;top:-6px;display:inline-block';
+                span.textContent = el.textContent;
+                el.replaceChildren(span);
               });
 
               const statusChip = folio.querySelector<HTMLElement>('.banner-chip-status');
               if (statusChip) {
-                statusChip.innerHTML = '<span style="display: inline-block; width: 4.5px; height: 4.5px; border-radius: 50%; background: #10b981; margin-right: 4px; vertical-align: middle; position: relative; top: -1px;"></span><span style="position: relative; top: -6px; display: inline-block;">DISPONIBLE</span>';
+                const label = clonedDoc.createElement('span');
+                label.style.cssText = 'position: relative; top: -6px; display: inline-block';
+                label.textContent = statusChip.textContent;
+                const dot = statusChip.querySelector('.pulse-dot');
+                statusChip.replaceChildren(...(dot ? [dot, label] : [label]));
               }
             });
           }
@@ -104,7 +96,6 @@ export class CvModalComponent {
   }
 
   closeModal(): void {
-    this.sound.playChime();
     this.close.emit();
   }
 }
