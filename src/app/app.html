@@ -3,7 +3,7 @@
   <a class="skip" href="#contenido">{{ en ? 'Skip to content' : 'Saltar al contenido' }}</a>
   <header class="site-header" (keydown.escape)="menuOpen.set(false); menuButton.focus()">
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio" [attr.aria-label]="en ? 'Agustín Benítez, home' : 'Agustín Benítez, inicio'" (click)="menuOpen.set(false)">
+      <a class="brand" href="#inicio" [attr.aria-label]="en ? 'Agustín Benítez, home' : 'Agustín Benítez, inicio'" (click)="goHome($event)">
         <img src="favicon.webp" alt="" width="64" height="64">
       </a>
       <button #menuButton class="menu-button" aria-controls="navigation" [attr.aria-expanded]="menuOpen()"

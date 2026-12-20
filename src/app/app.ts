@@ -51,6 +51,15 @@ export class App {
   readonly detail = signal<Project | 'cv' | null>(null);
   private readonly modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
 
+  goHome(event: MouseEvent): void {
+    if (this.gameMode() && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      this.toggleMode();
+      return;
+    }
+    this.menuOpen.set(false);
+  }
+
   toggleMode(): void {
     this.menuOpen.set(false);
     this.playVideo.set(false);
